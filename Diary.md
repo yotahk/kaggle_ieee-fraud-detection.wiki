@@ -10,12 +10,13 @@ https://www.t3nro.net/2018/02/splitting-git-repository/
 GitHubにIssueを5つ作成。
 優先順位を決め、順番にこなしていく。
 issueを書いていると、自分がやろうとしているタスクがrefactoring系ばかりなことに気づいた。このままだと機械学習の本質に迫れない。納得いくわけではないが、Refactoring系は別Projectにまとめてほそぼそとやっていく。CompetitionのProjectに軸足を移す。 
+日記をGitHub Wikiに移してみた。これまではMacのメモに色々と書いていたが、開発管理はGitHub、知見の共有はQiitaで行っていく。
+
 # 10/19
 GCPでDocker環境構築を再現。Qiitaの記事を更新して投稿した。
 kaggle-devリポジトリを更新。tmuxやemacsについてもスクリプトで自動設定できるようにした。
 kaggle-baseリポジトリはDockerのリポジトリだったが、自分でDockerFileを書かなくても環境構築できるのでリポジトリを削除した。
 kaggle_Malwareは削除した。
-
 
 # 10/18
 TODO, ISSUEをメモで管理していたが、GitHub Issuesへ移行していくことに決めた。現状10個くらいをメモで管理していたので、メモがスッキリ。ただし、基本的にmasterに対するissueを記述するべきだと思う。また、コンペ毎にリポジトリを分けた方がよいかもしれない。ひとまず、lightgbm-implementのブランチはmasterにマージした。幸いGitHubはプライベートリポジトリを無制限に作れるようになったので、複数コンペに参加する場合も問題ない。コンペ中はプライベート、コンペ後はパブリックにすることでkaggleのレギュレーションに従いつつポートフォリオを公開できる。
@@ -24,7 +25,6 @@ TODO, ISSUEをメモで管理していたが、GitHub Issuesへ移行してい�
 テーマ毎にリポジトリを分ける
 https://help.github.com/ja/articles/splitting-a-subfolder-out-into-a-new-repository
 Docker環境構築手順をまとめ直す
-
 
 # 10/16
 既に実行済のlogがある場合は、上書きしてもよいか聞く制御が合ったほうが安全。
@@ -39,7 +39,6 @@ models/ 学習済みモデル
 
 # 10/15
 本番データで流した(0000)。
-
 
 # 10/14
 上記解決。output()を定義するときに、
@@ -72,7 +71,6 @@ Traceback (most recent call last):
   File "/opt/conda/lib/python3.6/site-packages/luigi/worker.py", line 184, in run
     raise RuntimeError('Unfulfilled %s at run time: %s' % (deps, ', '.join(missing)))
 RuntimeError: Unfulfilled dependency at run time: GetRawData__99914b932b
-
 
 # 10/11
 class Preprocess(AbstractTask)を実装していたのだが...
