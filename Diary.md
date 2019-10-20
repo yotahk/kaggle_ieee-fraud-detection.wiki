@@ -11,6 +11,7 @@ GitHubにIssueを5つ作成。
 優先順位を決め、順番にこなしていく。
 issueを書いていると、自分がやろうとしているタスクがrefactoring系ばかりなことに気づいた。このままだと機械学習の本質に迫れない。納得いくわけではないが、Refactoring系は別Projectにまとめてほそぼそとやっていく。CompetitionのProjectに軸足を移す。 
 日記をGitHub Wikiに移してみた。これまではMacのメモに色々と書いていたが、開発管理はGitHub、知見の共有はQiitaで行っていく。
+次はissue#3の開発を行う。
 
 # 10/19
 GCPでDocker環境構築を再現。Qiitaの記事を更新して投稿した。
