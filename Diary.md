@@ -1,0 +1,108 @@
+# Diary
+メモ程度の開発日記。
+
+# 10/20
+以下を参考に、リポジトリを分割した。
+https://www.t3nro.net/2018/02/splitting-git-repository/
+不要なyota-p/kaggleは削除した。
+元のリポジトリ全体と、プロジェクト毎でそれぞれ.gitignoreを持っているのだがプロジェクト側の.gitignoreの設定が不完全だった。.slack_tokenをpushしてしまったため、自動で無効化された。publicリポジトリにpushする場合、自分が何をアップロードしようとしているのかわかった上でpushする必要がある。また、pushが良くなかった。今後はプルリクを投げて自分でコードレビューを行うようにする。
+実験の始め方のworkflowについて、モデル・特徴量設定→make configで設定ファイルをチェック・自動生成→make runで実験番号採番、設定書き出し、実験実行はどうか？
+GitHubにIssueを5つ作成。
+優先順位を決め、順番にこなしていく。
+issueを書いていると、自分がやろうとしているタスクがrefactoring系ばかりなことに気づいた。このままだと機械学習の本質に迫れない。納得いくわけではないが、Refactoring系は別Projectにまとめてほそぼそとやっていく。CompetitionのProjectに軸足を移す。 
+# 10/19
+GCPでDocker環境構築を再現。Qiitaの記事を更新して投稿した。
+kaggle-devリポジトリを更新。tmuxやemacsについてもスクリプトで自動設定できるようにした。
+kaggle-baseリポジトリはDockerのリポジトリだったが、自分でDockerFileを書かなくても環境構築できるのでリポジトリを削除した。
+kaggle_Malwareは削除した。
+
+
+# 10/18
+TODO, ISSUEをメモで管理していたが、GitHub Issuesへ移行していくことに決めた。現状10個くらいをメモで管理していたので、メモがスッキリ。ただし、基本的にmasterに対するissueを記述するべきだと思う。また、コンペ毎にリポジトリを分けた方がよいかもしれない。ひとまず、lightgbm-implementのブランチはmasterにマージした。幸いGitHubはプライベートリポジトリを無制限に作れるようになったので、複数コンペに参加する場合も問題ない。コンペ中はプライベート、コンペ後はパブリックにすることでkaggleのレギュレーションに従いつつポートフォリオを公開できる。
+環境まわりでやること: 
+いらないリポジトリを削除する
+テーマ毎にリポジトリを分ける
+https://help.github.com/ja/articles/splitting-a-subfolder-out-into-a-new-repository
+Docker環境構築手順をまとめ直す
+
+
+# 10/16
+既に実行済のlogがある場合は、上書きしてもよいか聞く制御が合ったほうが安全。
+model, modelapi, trainerの実装を分離する。
+modelのsaveが必要。まずはoutputとして何を求めるか、洗い出し。
+出力イメージ: 
+log/main/0000.log train以外のログ。エラー発生時に見る。
+log/train/0000.log trainのログ。学習状況の可視化で見る。今は出せていない。
+data/processed/submission.csv
+features/ フォルダ作る？それともdataに入れる？modelと同様別フォルダの方が良い気がする。
+models/ 学習済みモデル
+
+# 10/15
+本番データで流した(0000)。
+
+
+# 10/14
+上記解決。output()を定義するときに、
+return luigi.LocalTarget(list)
+としていたため。LocalTargetは1つのみ指定すること。複数指定する場合は、
+for file in out_files:
+	yield luigi.LocalTarget(file)
+とする。
+開発用データセットと本番用データの分け方を再考。ディレクトリを分ける？名前を分ける？分けずにいく？→分けずに行く。mode.DEBUGでモード指定、モード変更時には再度流す。開発と本番は違うマシンにする予定なので、問題ないかと思う。
+実装は汚いが、とりあえずlightgbmが動くようにはなった。
+Trainer, Model, ModelAPI, Experiment, StorageあたりをTISの資料に従って作成していく。
+luigiの実装でハマった。preprocessより前のタスクを実行してくれない。
+依存性が見えていないよう。やはり、run, output, requireを1クラスに書かないと行けないよう・・・仕方ないので書くことに。
+pipelineクラスから処理を呼ぶ形。pipelineから呼ぶmethodはできるだけ変更されたくないので、汎用性の高い形で書く。outputに指定するファイルもどっかからパラメータで取得したほうがよいかもしれない。
+Task*()クラスの定義をpipeline側にまとめたことで、script側はわかりやすくなったのでよしとする。
+長年の懸案だったgetrawdataは、apiを呼ぶのではなくos.systemからコマンドを打つようにしたらあっさり実装できた。
+これで、データダウンロード〜lightgbmで実行までを1つのpipelineとして実装できた！
+次はmodel, modelapi, trainerの分離と特徴量生成部をブラッシュアップし、単体テストの実装、設定ファイルのブラッシュアップ、モデル・特徴選択部の実装、save_logをリファクタリングし、Resourceクラスを作成したい。あと、Tensorboardで可視化も。
+
+# 10/13
+gokartというライブラリを見つけた。
+https://www.m3tech.blog/entry/2019/09/30/120229
+luigiと違って、上流の依存タスクの洗い出しができる。
+・・・と、思ったのだがluigi.complete()でも同じことができそう。
+completeに、タスク完了に必要な状態を定義しておける。
+luigiの書き方は冗長な気がしてきた。scikit-learnみたいに、1タスクを1行で書けるようにしたい。
+開発用データセットと本番用データセットの場所をどう分離すべきか。→*.csvを*_10p.csvなど。
+Luigiの使い方にハマってしまった。
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.6/site-packages/luigi/worker.py", line 184, in run
+    raise RuntimeError('Unfulfilled %s at run time: %s' % (deps, ', '.join(missing)))
+RuntimeError: Unfulfilled dependency at run time: GetRawData__99914b932b
+
+
+# 10/11
+class Preprocess(AbstractTask)を実装していたのだが...
+設計を見直したほうがいいかも。
+Transformer, Model, ModelAPI型にする？
+オブジェクト型にしたほうがよいのか。一回、TIS 2018を読み直す。
+基本的にoutputを指定すればrequiresを元に自動的にpipelineができてほしい。
+調べてみると、sklearnにPipeline()というオブジェクトがあるらしい・・・！
+そもそも、sklearnやtfの使い方がわかっていないのに設計はできないのでは...
+
+# 10/10
+名前の重複についてはpipeline上でしか現れてこないので、一旦放置する。
+TaskGetRawDataImplを別ファイル出しした。
+TaskGetRawDataだけのpipelineでpython main.py 0000 -nsが動くようになった。
+設定ファイルの渡され方がよくわかっていない。
+色々課題が出てくるので、Issue List, Todo Listを作ったほうがよさそう。
+次は他のTaskを実装し、pipelineにつなぐ。
+
+# 10/8
+luigiWrapperをリネーム。AbstractTaskにした。
+Taskクラスを個別に実装し、Pipelineで依存性のみ記述するようリファクタリングしているが、名前がclass TaskGetRawData(TaskGetRawDataImpl.TaskGetRawDataImpl):のようになってしまい美しくない。
+
+# 10/7
+luigiWrapperをいい感じにする
+4日間が空いたため、ソースコード全体が把握できなくなってきた。
+どのコードが動いて、どのコードが動かないかを明らかにしたい。
+pipelineでLGBMが動くようになったら、テストを実装する。
+
+# 9/22
+pipeline.py
+luigiWrapper.py #ファイル名着け直す
+preprocess.py
+次回は↑を開く
