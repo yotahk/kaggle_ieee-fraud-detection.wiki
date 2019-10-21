@@ -1,6 +1,11 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/21
+issue#8を起票。#3のブランチを作成。
+git clone直後、テスト代わりにdebug modeでrun. 
+
+
 # 10/20
 以下を参考に、リポジトリを分割した。
 https://www.t3nro.net/2018/02/splitting-git-repository/
