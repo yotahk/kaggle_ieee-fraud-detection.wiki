@@ -1,10 +1,33 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/22
+#9の実装。
+project.rootdirの設定ミス。誤ったディレクトリを指定しており、luigiで依存関係の解決ができないと悩んでいたら30分くらい無駄にした。
+project.rootdirは自動で取得する設定にしたほうがよいかもしれない。
+Directoryの切り方も悩む。feature raw, processed, model raw, processed, logなど。今のところ、data/にはfeature系を入れているが。
+#9のhotfixをしたところ、誤ってmasterブランチで作業していた。そのままpushしてしまったため、以下で履歴を修正するインシデントがあった。ちゃんと作業ブランチを確認していかないと。
+```git reset --hard HEAD^```
+```git push -f origin master```
+無事初の#9-hotfixが完了し、masterと#3のブランチにPRしmergeできた。
+#3でloggingについて勉強。よい使い方、悪い使い方を知って置く必要あり。
+悪い例：
+```python:
+import logger
+logger.info('hoge') # globalなloggerに直接ログを吐いている。
+```
+良い例：
+```python:
+# 予め、専用のloggerをgetLogger('log1')などで作っておく。
+# そうすれば、log1は個別に出力の制御ができる。
+from logger import getLogger
+logger1 = getLogger.('log1')
+```
+
 # 10/21
 issue#8を起票。#3のブランチを作成。
 git clone直後、テスト代わりにdebug modeでrun. 
-
+バグ発覚。data/以下のディレクトリが存在しないため異常終了する。issue#9としてhotfixブランチを切り実装。
 
 # 10/20
 以下を参考に、リポジトリを分割した。
