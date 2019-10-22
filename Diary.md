@@ -10,11 +10,15 @@ Directoryの切り方も悩む。feature raw, processed, model raw, processed, l
 ```git reset --hard HEAD^```
 ```git push -f origin master```
 無事初の#9-hotfixが完了し、masterと#3のブランチにPRしmergeできた。
-#3でloggingについて勉強。よい使い方、悪い使い方を知って置く必要あり。
+#3でloggingについて勉強。save_log.pyが何をしているのか、わかるようになった。
+loggerについてはよい使い方、悪い使い方を知って置く必要あり。
+
 悪い例：
 ```python:
-import logger
-logger.info('hoge') # globalなloggerに直接ログを吐いている。
+# globalなloggingから読んでいるので、ログレベルを変更すると前モジュールのログレベルが変わってしまうらしい。
+import logging
+logger = logging.getLogger('log1')
+logger.info('hoge')
 ```
 良い例：
 ```python:
@@ -23,6 +27,13 @@ logger.info('hoge') # globalなloggerに直接ログを吐いている。
 from logger import getLogger
 logger1 = getLogger.('log1')
 ```
+
+学習過程の記録方法
+https://blog.amedama.jp/entry/2019/01/29/235642
+https://amalog.hateblo.jp/entry/lightgbm-logging-callback
+trainのlog出力で詰まった。原因はどんなデータが出るかわかっていない&辞書型の理解があいまいなこと。
+次はmodel.pyを開き、まずはevals_resultの中身の型を調べる。
+evals_dict[][]
 
 # 10/21
 issue#8を起票。#3のブランチを作成。
