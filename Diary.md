@@ -26,8 +26,9 @@ train_metric = evals_result['training']['auc']  # train's auc as dict
 これをiterableとしてlogに出せばよい。
 配列をzip, enumerateで回せるようになった。また、両方を同時に使って2つの配列の要素とindexを同時に取得することもできる。
 https://note.nkmk.me/python-for-enumerate-zip/
-これで学習履歴がlogに出せるようになった！
-次はlgb_oofの場所を変えて、#3をPRしてクローズ。
+これで学習履歴がlogに出せるようになった！tsvはcsvと比較してフォーマットが整って見えること、カンマを考慮しなくてよいことが強み。
+lgb_oofの出力をやめて、#3をPRしてクローズ。
+#8-run-from-makeを開始。1行修正して完了。PRしてクローズ。
 
 # 10/22
 #9の実装。
