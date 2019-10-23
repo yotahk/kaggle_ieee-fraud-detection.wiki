@@ -1,6 +1,34 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/23
+lightgbmの学習記録evals_resultの形について、pprint.pprint(evals_result)を使って調査。
+evals_resultの中身：
+```
+{'training': defaultdict(<class 'list'>,
+                         {'auc': [0.8921092572808826,
+                                  0.8929781396509698,
+                                  0.9033285650625968]}),
+ 'valid_1': defaultdict(<class 'list'>,
+                        {'auc': [0.7920555475815402,
+                                 0.7939452415506447,
+                                 0.8130335576098981[})
+}
+```
+以下のように抽出すると、listに値が格納される。
+```
+train_metric = evals_result['training']['auc']  # train's auc as dict
+[0.8921092572808826,
+ 0.8929781396509698,
+ 0.9033285650625968]
+# valid1_metricも同じ
+```
+これをiterableとしてlogに出せばよい。
+配列をzip, enumerateで回せるようになった。また、両方を同時に使って2つの配列の要素とindexを同時に取得することもできる。
+https://note.nkmk.me/python-for-enumerate-zip/
+これで学習履歴がlogに出せるようになった！
+次はlgb_oofの場所を変えて、#3をPRしてクローズ。
+
 # 10/22
 #9の実装。
 project.rootdirの設定ミス。誤ったディレクトリを指定しており、luigiで依存関係の解決ができないと悩んでいたら30分くらい無駄にした。
@@ -33,7 +61,7 @@ https://blog.amedama.jp/entry/2019/01/29/235642
 https://amalog.hateblo.jp/entry/lightgbm-logging-callback
 trainのlog出力で詰まった。原因はどんなデータが出るかわかっていない&辞書型の理解があいまいなこと。
 次はmodel.pyを開き、まずはevals_resultの中身の型を調べる。
-evals_dict[][]
+加えて、callback_apiとは何かも知りたい。
 
 # 10/21
 issue#8を起票。#3のブランチを作成。
