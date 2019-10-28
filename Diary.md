@@ -1,7 +1,42 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/28
+preprocessを分割して、pipeline化することは難しいので諦める。
+やはりジョブフローと、ジョブ定義の分割が必要。
+ここをきちんと設計しないといけない。
+また、パイプラインはTrainer, Model, ModelAPIなどのController的なインスタンスとの兼ね合いを考慮する必要ある。
+パイプからControllerを呼ぶような設計になってしまう。
+Controllerインスタンスから、スポットでパイプを呼びたい。
+Trainer.train() -> train.pipe.run()されるかんじ。
+というか、別にパイプでなくてもよい。自分のユースケースとしては前の処理が終わっていなければ実行する、がやりたいだけ。
+タスク完了チェック、みたいのをいれるだけでよいかも。。
+パイプ=実行開始時にすべてのタスクを洗い出すモデル。かなり高度な気がする。
+それよりも早くコンペに参加しないといけない。#5は中止してブランチ削除。
+
+```python:
+tasks = Controller.BuildTasks
+tasks.run()
+
+class Task():
+    def __init__():
+        if __isDone__ == True: # 再ラン不要
+            return
+       
+    def run():
+
+    def __isDone__():
+       if __isStatusFinished__() == False or
+          __existsOutput__ == False or
+          __outputLaterThanSrc__ == True:
+           return False
+
+    def output():
+       return list
+```
+
 # 10/27
+以下は実装せず。
 ## ジョブ設計
 - 依存ジョブツリーの生成
 - 実行対象の洗い出し
@@ -45,12 +80,6 @@ def need_re_run():
     else:
         return True
 ```
-
-### スケジューリング
-
-
-### ジョブの実行
-Startジョブから実行。
 
 # 10/23
 lightgbmの学習記録evals_resultの形について、pprint.pprint(evals_result)を使って調査。
