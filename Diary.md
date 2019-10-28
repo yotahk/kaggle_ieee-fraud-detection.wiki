@@ -1,6 +1,57 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/27
+## ジョブ設計
+- 依存ジョブツリーの生成
+- 実行対象の洗い出し
+- ジョブの実行
+
+### ジョブツリー生成
+Goalに指定されたジョブからrequire()をさかのぼり、Goal達成に必要なジョブを洗い出す。
+ジョブは上流ジョブのListをrequire()として持っているので、これをたどる。
+require()がNoneならこれをStartジョブとする。
+Startは複数存在し得る。
+```
+A-B-C-D
+ \
+E-F-G-H
+```
+HをGoalにするとツリーは以下。
+```
+A-B
+   \
+E-F-G-H
+```
+StartはA,Eになる。
+
+### 実行対象の洗い出し
+ジョブツリーのStartから、各ジョブについて実行が必要かチェックしていく。
+各ジョブは最終実行時のステータスfinel_exe_status、最後の正常終了日時normalend_datetime, ソース更新日時src_datetime, 出力日時を検査される。
+再実行が不要な場合：
+- 前回正常終了しており、かつソース更新日時より新しい。
+  - 出力がファイルの場合は、存在しており、かつソース更新日時より新しい。
+  - 出力がメモリの場合は、必ず再実行。
+再実行が必要な場合：それ以外。
+- 前回正常終了しているが、ソースが更新された場合
+- 前回正常終了していない場合
+  - 初回実行
+  - 異常終了
+
+```python:
+def need_re_run():
+    if final_exe_status = True && normalend_datetime >= src_datetime:
+        return False
+    else:
+        return True
+```
+
+### スケジューリング
+
+
+### ジョブの実行
+Startジョブから実行。
+
 # 10/23
 lightgbmの学習記録evals_resultの形について、pprint.pprint(evals_result)を使って調査。
 evals_resultの中身：
