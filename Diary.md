@@ -14,6 +14,7 @@
  #4は一旦学習を回してみて、必要となるテストを見分ける必要あり。
 
 アーキテクチャの見直し。plantUMLでシーケンス図を書いてみて整理。
+現状
 ```
 @startuml
 main -> Pipeline : run
@@ -77,6 +78,9 @@ Pipeline -> main
 - stage: Experimentの型を受け取り、実験で作成されたモデルファイルをステージ ングフォルダにコピーする
 - deploy: stageされたファイルを、新しいバージョンのモデルとしてデプロイする。 バージョンが指定され、force=Trueの場合、上書きを行う(force=Falseの場合既存 のバージョンがあったら例外を投げる)。
 - path: クラスの型とバージョンを引数に、各種ファイルの保存先を返す
+
+
+![シーケンス図](http://www.plantuml.com/plantuml/png/pP9DJiGm38NtFaKkm0LcWGO95hD0GW8EO4qCHCfFvBWZk3rf1hUHMgfPTfFAVjzhNk8SYo3B43oy5s9pTsy2kWXu5dT1eMi5upfgJz-Ps0MAOWw6Xvdh582Egfv752mq6dn2Epcq3w10PLybCNvIPJFAryHg7vXauDX4zQtjePnmpMsRjeZrnXZBH-90N6sYrRnd1m1qnORv5BBVHWjUwBPqLTEVT_DG0K292ZydItw9jZQqTK6rf2frrrwaVfVtla9QoZxz_9r5ZnJQbdsnezUGcUmE7yDsE1tSmyl971hbpZBdKWqcI0t_qbTqXQk1TNRQSYckT7JeHufs2FuN)
 
 ```
 @startuml
