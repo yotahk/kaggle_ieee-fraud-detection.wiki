@@ -3,12 +3,153 @@
 
 # 11/2
 現状の課題を再整理。
-#4 テストコードの作成/CI化 -> まだテストするほど複雑な機能がない&テストの方法を考える必要あり。
-#5 依存解決システムの再構築(Luigiをやめる？)
-#6 Model, ModelAPI, Trainerへの分割
-#7 save_logをslackとconfigとに分ける
-順番的に
- #5,#6 <- アーキテクチャの見直し
+- #4 テストコードの作成/CI化 -> まだテストするほど複雑な機能がない&テストの方法を考える必要あり。
+- #5 依存解決システムの再構築(Luigiをやめる？)
+- #6 Model, ModelAPI, Trainerへの分割
+- #7 save_logをslackとconfigとに分ける
+
+順番としては
+ #7はいつでもできる。
+ #5,#6の前にアーキテクチャの見直しが必要だが、実装がわからないのにアーキテクチャを作っても仕方ない感じはある。
+ #4は一旦学習を回してみて、必要となるテストを見分ける必要あり。
+
+アーキテクチャの見直し。plantUMLでシーケンス図を書いてみて整理。
+```
+@startuml
+main -> Pipeline : run
+Pipeline -> luigi : run
+
+luigi -> TaskGetRawData: run
+TaskGetRawData -> TaskGetRawData: get_raw_data
+TaskGetRawData -> luigi
+
+luigi -> TaskPickleRawData : run
+TaskPickleRawData -> TaskPickleRawData : pickle_raw_data
+TaskPickleRawData -> luigi
+
+luigi -> TaskTrain : run
+TaskTrain -> TaskTrain : model.train
+TaskTrain -> luigi
+
+luigi -> Pipeline
+
+Pipeline -> main
+@enduml
+```
+
+モジュールの基本的なAPI設計: TIS Kubo 2018を参考にして、シーケンス図を起こす。
+## Dataset
+- constructor: 接続先のファイルをStorageから取得する
+- load: 学習データ(データ/ラベル)を取得する
+- batch_iter: 学習データを指定されたバッチサイズごとに取得するジェネレーター - describe: 基本統計量を出力する(表形式のデータなら、pandasに入れると楽)
+
+## Transformer
+- scikit-learnのBaseEstimator/TransformerMixinを継承して作成することを推奨
+(save/loadが楽になるほか、Pipelineで処理できるようになる)
+- fit: パラメーターの調整を行う
+- transform: 変換を実施する
+- inverse_transform: 逆変換を行う
+
+## Trainer
+- constructor: 学習させるモデル、学習に使用するパラメーターを受け取る・宣言す る(メンバ変数として必要なもの)。
+- calc_loss: 最適化の対象となる誤差の計算プロセスを定義する
+- set_updater(compile): calc_lossの最適化プロセスを定義する(lossが複雑でない場
+合、calc_lossとまとめる場合も多い)
+- train: 学習に使用するDatasetを受け取り、batch_iterから取得したデータを Transformerで前処理しcalc_lossの値をupdaterで更新する
+- (report): 学習の進捗を記録するが、実務上はTensorBoardに書き込むことが多い。 保存先はtrainメソッド実行時に指定する。
+
+## Model
+- constructor: modelの構築を行う
+- (forward): modelの伝搬プロセスを定義する(KerasのSequentialのように、定義= 伝搬になる場合も多いため、明示的にメソッドを設けるかは場合による)
+- predict: modelによる予測を行う
+
+## ModelAPI
+- constructor: Storageから、必要な静的ファイルのパスを取得し内容を変数内(メモ リ)に展開する
+- predict: 配列などの一般的な変数からモデルによる予測を行う。
+
+## Experiment
+- constructor: Trainerインスタンスを生成する。 
+- run: Trainer.trainを実行する。
+
+## Storage
+- constructor: local/globalの指定を行う(global=クラウドストレージに接続)
+- experiment_path: overwriteするか否かとExperimentの型を受け取り、実験結果 の保存先を返す
+- stage: Experimentの型を受け取り、実験で作成されたモデルファイルをステージ ングフォルダにコピーする
+- deploy: stageされたファイルを、新しいバージョンのモデルとしてデプロイする。 バージョンが指定され、force=Trueの場合、上書きを行う(force=Falseの場合既存 のバージョンがあったら例外を投げる)。
+- path: クラスの型とバージョンを引数に、各種ファイルの保存先を返す
+
+```
+@startuml
+User -> main
+activate main
+main -> logger_main
+activate logger_main
+main -> logger_train
+activate logger_train
+
+main -> Experiment : run
+activate Experiment
+
+Experiment -> Dataset : load
+activate Dataset
+
+Dataset -> Storage : path
+activate Storage
+return path
+
+Dataset -> Dataset : load
+
+return traindataset
+
+Experiment -> Transformer : transform
+activate Transformer
+
+Transformer -> Transformer : transformImpl
+Transformer -> Transformer : save
+return traindataset
+
+Experiment -> Trainer : train
+activate Trainer
+
+Trainer -> Model : train
+activate Model
+Model -> Model : trainImpl
+Model -> Storage : stage
+activate Storage
+Model -> Storage : deploy
+return
+return model
+return model
+
+Experiment -> Dataset : load
+activate Dataset
+
+Dataset -> Storage : path
+activate Storage
+return path
+
+Dataset -> Dataset : load
+
+return preddataset
+
+Experiment -> Transformer : transform
+activate Transformer
+
+Transformer -> Transformer : transformImpl
+Transformer -> Transformer : save
+return preddataset
+
+Experiment -> ModelAPI : predict
+activate ModelAPI
+ModelAPI -> Model : predict
+activate Model
+Model -> Model : predictImpl
+return prediction
+return prediction
+
+return
+@enduml
+```
 
 # 10/29
 依存解決の方法は、3つある気がする。恐らく1. >2. >3. の順で実装しやすい。
