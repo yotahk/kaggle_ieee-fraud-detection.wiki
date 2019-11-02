@@ -1,6 +1,36 @@
 # Diary
 メモ程度の開発日記。
 
+# 10/29
+依存解決の方法は、3つある気がする。恐らく1. >2. >3. の順で実装しやすい。
+1. 実行時に解決する
+2. 実行前に解決する（inputから追う）
+3. 実行前に解決する（outputから逆算）
+
+1. は実行前に依存タスクを把握する必要がないので、何が呼ばれるか洗い出すのが難しいオブジェクト指向型のアーキテクチャに向いている。また、タスク本体にその依存タスクを記載する必要がない。input, output, runだけ実装すればよいのでタスクの定義をより疎結合にし普通のpythonスクリプトとして書ける。ただし、実行時は各タスクを呼んで、タスク内で実行要否の判定メソッドを呼ぶ。不要ならスキップ、のようにする。
+2. は実行前に依存タスクを洗い出すことができるが、1., 3. と比べてあまりメリットがない。
+3. は実行前に依存タスクを洗い出すことができるのに加えて、outputから逆算して不要なタスクは実行する必要がない。理想的だが後ろのタスクが前のどのタスクに依存しているのかを明記する必要あり。1. ほどの自由度がない。
+
+Luigiは3. の考え方に基づいているが、TIS KuboのTrainer, Model, ModelAPIの概念は1. に近い。これが最近Pipelineの実装方法に悩んでいた原因だと気づいた。無理にoutputから逆算せず、素直に先頭から実行して不要なタスクはタスク実行時に判定、SKIPすればよい。
+つまりこんな感じで呼ぶ。
+が、これだとオンメモリの処理がSKIPされない。どうするか。→結局、オンメモリの処理は最初から流すしかないが、仕方ない。
+```python:main.py
+transformer = Transformer()
+transformer.append_train(X_train, y_train)
+transformer.append_test(X_test, y_test)
+transformer.join_train_test()
+transformer.clean_data()
+transformer.extract_feature()
+
+model = Model.get_model(config.model)
+trainer = Trainer.get_trainer(model)
+model_trained = trainer.train()
+
+prediction = ModelAPI(model_trained).predict()
+prediction.dump() -> isDone
+model_trained.dump() -> isDone
+```
+
 # 10/28
 preprocessを分割して、pipeline化することは難しいので諦める。
 やはりジョブフローと、ジョブ定義の分割が必要。
