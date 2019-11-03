@@ -9,7 +9,7 @@ Reference: TIS Kubo 2018
 - scikit-learnのBaseEstimator/TransformerMixinを継承して作成することを推奨
 (save/loadが楽になるほか、Pipelineで処理できるようになる)
 - fit: パラメーターの調整を行う
-- transform: 変換を実施する
+- transform: 変換を実施する -> pipelineで構築。
 - inverse_transform: 逆変換を行う
 
 ## Trainer
