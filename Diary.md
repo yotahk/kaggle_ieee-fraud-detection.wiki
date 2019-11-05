@@ -1,7 +1,32 @@
 # Diary
 メモ程度の開発日記。
 
+# 11/5
+Configのネーミングに課題。モジュール名をconfiguratorにするとimport errorが出ている。
+c.*みたいな名前にする？
+
 # 11/3
+アーキテクチャの見直し。#5は中止し、TIS Kuboに合わせるためのfeatureブランチに注力することに。
+configの扱いが難しい。
+基本的にpythonで記述し、configはインスタンス単位で分けた設定を保持。trainer, resourceなど。
+インスタンス生成時にはインスタンスに応じたconfig.trainerなどをもらうことで設定がされる。
+実行時にはconfigを指定する。0000とするとsrc/config/0000.pyが読み込まれ、そこから派生してtrain, resourceなどを読み込む。
+実行時に指定されるものと、設定ファイルで指定されるものがある。デフォルト値は設定しておき、optionで上書きできるようにしておく。
+
+```
+- XXXX.py
+  - VERSION -> get_optionで取得
+  - EnvironmentConfig -> 環境変数の設定。rootdir, path追加など。
+  - RuntimeConfig -> debugmode
+  - LogConfig
+  - DatasetConfig
+  - ExperimentConfig
+    - TransformerConfig
+    - TrainerConfig
+      - ModelConfig
+    - ModelAPIConfig
+      - ModelConfig
+```
 
 # 11/2
 現状の課題を再整理。
