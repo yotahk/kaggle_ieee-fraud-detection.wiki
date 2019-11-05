@@ -3,7 +3,8 @@
 
 # 11/5
 Configのネーミングに課題。モジュール名をconfiguratorにするとimport errorが出ている。
-c.*みたいな名前にする？
+c.*みたいな名前にした。
+modelapi, trainerでimportするmodelは、どうやって切り替えるか。動的モジュールを使う？それとも、毎回import文を書き換える？
 
 # 11/3
 アーキテクチャの見直し。#5は中止し、TIS Kuboに合わせるためのfeatureブランチに注力することに。
