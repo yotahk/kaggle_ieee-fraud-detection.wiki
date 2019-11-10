@@ -1,6 +1,25 @@
 # Diary
 メモ程度の開発日記。
 
+# 11/11
+Experiment.run()から呼ぶ関数を実装する。
+まずはdatasetからtest, trainをloadする箇所。
+Dataset, Storageの違いで混乱している。。。一旦storageなしで実装し、必要だったらstorageを実装する。
+Datasetのclass名から、ファイル名が一意に定まるように作ればclass内にハードコードが必要なくなる？
+業務要件がわかっていないので設計できない。。。
+めんどくさいのでDataset, Storageを使わないことに。
+以下のFeature生成用スクリプトがイケてる（存在するFeatureをskip）ので、そのまま使ってみるとかなりうまく動いた！
+特徴量の名前がclass名から自動的に決まるのもイケてる。
+あとは、Featureフォルダ上のファイルのハードコードをなくすためにStorageクラスを活用できるかも？
+https://amalog.hateblo.jp/entry/kaggle-feature-management
+
+# 11/9
+StackTraceをlog, Slackに書き出せるようにした。
+Slackへのメッセージを絵文字を使っていい感じにした。
+
+# 11/8
+pathなどの環境設定は、pythonを走らせる前に実行しておいた方がよいかも。
+
 # 11/5
 Configのネーミングに課題。モジュール名をconfiguratorにするとimport errorが出ている。
 c.*みたいな名前にした。
