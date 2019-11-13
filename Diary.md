@@ -7,6 +7,7 @@ https://amalog.hateblo.jp/entry/kaggle-feature-management
 特に実行時引数がめんどくさい。get_optionsにまとめるのではなく、各モジュールでget_optionを定義するようにしたほうがよいのか？
 抽象クラスのメソッドを引き継いでいると、ログ上のクラス名が抽象メソッドになってしまうのでなんとかしたい。
 一旦Raw, altgorのfeature作成は動くようになった。クラス変数をメソッドから編集する場合はself.x = ~でアクセスする必要があり、x = ~で代入しているとエラーにならず空のオブジェクトになってしまうことに注意。
+次はtrain周りを実装する。
 
 # 11/11
 transfromerを実装していく。
