@@ -5,7 +5,7 @@ https://plantuml-editor.kkeisuke.com
 
 ## Sequence chart
 
-![Sequence chart](https://plantuml-server.kkeisuke.app/svg/pPHBJiGm38RtFaKlm0LcWGO95hD0GWBMo9gO4YcFodL7S7lSj6dJ1oEMiwaK_v_hFxQLOol8qda7xornTNTVURG1y2psWaB3gV_qaejrJVon9ChW2XJU8uVen3vzDyJMKv3gK75NyBC2K52QyuY2BVK9BgAPCyOuG0QKVPN8M9Eo3ShNp8vnO9AEmo2MUQiQcKlkJQwpjFN66DhFo5uxUUZ9uJJNB020alux-UGRTnrjyKB_T6T3_davbr58ZXAXy7CqvBPe2iCWhgdaT9Bcjkk6QPitVTyX3JKk_entoLVogUJYS3lRq32Pcrs6A-PIynzUJdqVbB9dMSrODPYWOjBxz7OZHYuPBkneoCQm4yb3Fr8m-Xhz0W00.svg)
+![Sequence chart](https://plantuml-server.kkeisuke.app/svg/lPJFIiD04CRlynHxiuA-G0zIGOKU144zoz1CDP3T3RFJgc_lP9EOQH93JrvAThxVn_obcoJ8Sl0Ll2PYTttZF9O1S2Vb4ONQ5pI_ZNR_LHENdeAujUE3uGO5m53gkKF1H8sXYbYiBXW_Bou7OoS3z9nQdYKolfDQQfIFWUtYm2G73greVQUfeEU4jVoYo-FSgBuNnf3saRsslsxOzhNAhYidbCIKQsW0QstAZfuU23KdZSTZ9B3OnBLZ_QItVHj8ooaI7kcaoRRSkT2qwJBq3TjzTqBkBHCAFyQ2gYcQmz2AOshhQoCD-zHhq_rD5Zf35bHNyRjhfU_8vvGdZyLh-zSpgvcA_ihEkx7ppkeFSnxn8chFOw6uFFpRfsqp1wNAdOnsh1hyGcRJy_Jq8Zek5spAqL0PmqoaN_g6Gg7_J3y0.svg)
 
 
 ## Source for plantuml
@@ -13,15 +13,11 @@ https://plantuml-editor.kkeisuke.com
 @startuml
 User -> main
 activate main
-main -> logger_main
-activate logger_main
-main -> logger_train
-activate logger_train
 
 main -> Experiment : run
 activate Experiment
 
-Experiment -> Dataset : load
+Experiment -> Dataset : load('raw')
 activate Dataset
 
 Dataset -> Storage : path
@@ -31,13 +27,16 @@ return path
 Dataset -> Dataset : load
 
 return traindataset
-
-Experiment -> Transformer : transform
+  
+Experiment -> Transformer : transform(train, test)
 activate Transformer
 
-Transformer -> Transformer : transformImpl
-Transformer -> Transformer : save
-return traindataset
+Transformer -> SomeFeature : run
+activate SomeFeature
+SomeFeature -> SomeFeature : create_features
+Transformer -> SomeFeature : save
+return train, test
+return train, test
 
 Experiment -> Trainer : train
 activate Trainer
