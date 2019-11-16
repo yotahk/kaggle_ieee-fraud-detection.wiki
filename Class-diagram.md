@@ -1,5 +1,111 @@
 Reference: TIS Kubo 2018
 
+# クラス図
+![Class diagram](https://www.plantuml.com/plantuml/svg/bLHDJyCm3BtxL-G673Rjyp8Xj0an2Ma83jodqBfLf3QfaXGnmVuxJPUaMReoqLFYPx_twjfTAqsbhii2uAQW1vGhCe6RaZ9-U-T3KqWAgXHvhJGJ7BZGI0hCzAg5fm3qGsb94qrEUHjxVHGyOpdOwft81pEVlYgKh4IklUZCbbcII7JcMBlARo3D8slZ_EXfvaEIxv9obGbPeYIdKkqYBK4aE1_qtX0n7f8mws0W_qMaM6pUdcr19J5bYJuplR0lzq-F2-ZghAMZ2mMgdSxIWbkakfQuRTm9UR1IEUfzTW8kYIq7Nz2oMPf4DbTqJAgXwZwJEIdwYVPe5Dl-xJKgROE5eAazChMZ0MBIgSnhy_5L48kaScnQ4LdmRRdcrVJgwkFxEG6pEMGqUd2xuk_HJlYusOfUqiLrE6SWzp_ZiLkEVjq93dW2A5GA9koF53DCGx0Rh61uBwrOwoTKYzV79RHQlLrfqPvKYbX1g6ACdGypHBCTMhSGE0i6QpN0wtQXMCQFpehK2XN4qzywTWgmHfwQl-ml)
+
+```
+@startuml
+
+'layer: 0
+'main()
+
+'layer:1
+class Option
+note left:layer1
+
+abstract class AbstractConfig
+
+class Log
+
+abstract class AbstractExperiment
+
+'layer:2
+class Config
+note left:layer2
+
+class Experiment{
+    run()
+}
+
+'layer:3
+abstract class AbstractTransformer {
+    transform()
+}
+note left:layer3
+
+abstract class AbstractTrainer {
+    train()
+}
+
+abstract class AbstractModelAPI {
+    predict()
+}
+
+'layer:4
+class Transformer {
+    transform()
+}
+note left:layer4
+
+class Trainer {
+}
+
+class ModelAPI {
+}
+
+'layer:5
+class FeatureFactory {
+    get_feature()
+}
+note left:layer5
+
+abstract class AbstractFeature {
+    create_features()
+    run()
+    save()
+    get_train_test()
+    load()
+    isLatest()
+    get_arguments()
+    get_features()
+    generate_features()
+}
+
+class Feature {
+    create_features()
+}
+
+''''''''''''''''''''''''''''''''''
+
+'layer:0
+main --> Option
+main --> AbstractConfig
+main --> Log
+main --> AbstractExperiment
+
+'layer:2
+AbstractConfig <|.. Config
+AbstractExperiment <|.. Experiment
+Experiment --> AbstractTransformer
+Experiment --> AbstractTrainer
+Experiment --> AbstractModelAPI
+
+'layer:4
+AbstractTransformer <|.. Transformer
+AbstractTrainer <|.. Trainer
+AbstractModelAPI <|.. ModelAPI
+
+'layer:deep
+Transformer --> FeatureFactory
+FeatureFactory --> AbstractFeature
+Trainer --> Model
+ModelAPI --> Model
+Transformer -->  Feature : uses
+AbstractFeature <|.. Feature
+
+@enduml
+```
+
 ## Dataset
 - constructor: 接続先のファイルをStorageから取得する
 - load: 学習データ(データ/ラベル)を取得する
