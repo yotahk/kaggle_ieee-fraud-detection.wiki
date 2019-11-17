@@ -1,82 +1,93 @@
 # Reference: TIS Kubo 2018
 
+Factory method part is omitted. 
+
 ## Online Editor
 https://plantuml-editor.kkeisuke.com
 
 ## Sequence chart
 
-![Sequence chart](https://plantuml-server.kkeisuke.app/svg/lPJFIiD04CRlynHxiuA-G0zIGOKU144zoz1CDP3T3RFJgc_lP9EOQH93JrvAThxVn_obcoJ8Sl0Ll2PYTttZF9O1S2Vb4ONQ5pI_ZNR_LHENdeAujUE3uGO5m53gkKF1H8sXYbYiBXW_Bou7OoS3z9nQdYKolfDQQfIFWUtYm2G73greVQUfeEU4jVoYo-FSgBuNnf3saRsslsxOzhNAhYidbCIKQsW0QstAZfuU23KdZSTZ9B3OnBLZ_QItVHj8ooaI7kcaoRRSkT2qwJBq3TjzTqBkBHCAFyQ2gYcQmz2AOshhQoCD-zHhq_rD5Zf35bHNyRjhfU_8vvGdZyLh-zSpgvcA_ihEkx7ppkeFSnxn8chFOw6uFFpRfsqp1wNAdOnsh1hyGcRJy_Jq8Zek5spAqL0PmqoaN_g6Gg7_J3y0.svg)
+![Sequence chart](
+https://www.plantuml.com/plantuml/svg/XPHDQyCm38Rl_XM-fOKkxEkqm-WOA_ImKTXs7gPHEaFi15ljndxzx2IkvRYbbn3hVIJvLHmlBGg3UzMmuhhaQorHYaR-0VkqOFZL8rT2QYQsA0y2OLWn__JQSwjhkUCFNCFFR1wf8HwvbzyEZ5IWCMUZ5laF8xIjMwFS5h848YOPKf-XlH39rxQ2vccppj6WHFOTMoDsaAEZSCQX1PnXhHOSZLwuaNLoVXeqU-sgCbRSbD4M8qWs2moh6NfZhWLOT2KevP9M871l_CPtW5_riFAjZWv6WWKoSTkqed8qqMB1hN6l46hQ58ibh3X0gcL6mlPP1TcsfeQIiT5SDxpRSlZA-U368z7pRZCX4aw1asg9oLZwE1lK55khZWYnkEepY8MX16sMJOLeYR6irl7q5dSbtnYev1OdDibvxWR0DJW6YOUeNhGxegdbl95izGdZj7VYxgtLxiDE4_eVhhWl-KfgQRydxlhxXgIGsu94n_k6HFgyyC_vguon9UZAttF_
+)
 
 
 ## Source for plantuml
 ```
 @startuml
+'0. Initialize
 User -> main
 activate main
 
-main -> Experiment : run
+main -> Config : new()
+activate Config
+
+main -> Experiment : new()
 activate Experiment
 
-Experiment -> Dataset : load('raw')
-activate Dataset
-
-Dataset -> Storage : path
-activate Storage
-return path
-
-Dataset -> Dataset : load
-
-return traindataset
-  
-Experiment -> Transformer : transform(train, test)
+main -> Transformer : new()
 activate Transformer
 
-Transformer -> SomeFeature : run
-activate SomeFeature
-SomeFeature -> SomeFeature : create_features
-Transformer -> SomeFeature : save
-return train, test
-return train, test
-
-Experiment -> Trainer : train
+main -> Trainer : new()
 activate Trainer
 
-Trainer -> Model : train
-activate Model
-Model -> Model : trainImpl
-Model -> Storage : stage
-activate Storage
-Model -> Storage : deploy
-return
-return model
-return model
-
-Experiment -> Dataset : load
-activate Dataset
-
-Dataset -> Storage : path
-activate Storage
-return path
-
-Dataset -> Dataset : load
-
-return preddataset
-
-Experiment -> Transformer : transform
-activate Transformer
-
-Transformer -> Transformer : transformImpl
-Transformer -> Transformer : save
-return preddataset
-
-Experiment -> ModelAPI : predict
+main -> ModelAPI : new()
 activate ModelAPI
-ModelAPI -> Model : predict
+
+main -> Storage : new()
+activate Storage
+
+main -> Experiment : set(tfm, trn, mapi)
+main -> Experiment : run()
+
+
+'1. Transform
+Experiment -> Transformer : transform(train, test)
+
+Transformer -> Feature : get_feature()
+
+activate Feature
+Feature -> Storage : load()
+Feature -> Feature : create_features()
+Feature -> Storage : save()
+Feature -> Transformer : train, test
+deactivate Feature
+
+Transformer -> Experiment : train, test
+
+
+'2. Train
+Experiment -> Trainer : train()
+Trainer -> Model : fit()
+
+activate Model
+Model -> Model : fitImpl
+Model -> Trainer : model
+deactivate Model
+
+Trainer -> Storage : save()
+Trainer -> Experiment : model
+deactivate Trainer
+
+'3. Predict
+Experiment -> ModelAPI : predict()
+ModelAPI -> Model : predict()
+
 activate Model
 Model -> Model : predictImpl
-return prediction
-return prediction
+Model -> ModelAPI : prediction
+deactivate Model
 
-return
+ModelAPI -> Experiment : None
+
+deactivate ModelAPI
+
+'4. Finish
+Experiment -> main
+deactivate Experiment
+deactivate Config
+deactivate main
+main -> User
+
 @enduml
 ```
