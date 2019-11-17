@@ -8,7 +8,7 @@ https://plantuml-editor.kkeisuke.com
 ## Sequence chart
 
 ![Sequence chart](
-https://www.plantuml.com/plantuml/svg/XPHDQyCm38Rl_XM-fOKkxEkqm-WOA_ImKTXs7gPHEaFi15ljndxzx2IkvRYbbn3hVIJvLHmlBGg3UzMmuhhaQorHYaR-0VkqOFZL8rT2QYQsA0y2OLWn__JQSwjhkUCFNCFFR1wf8HwvbzyEZ5IWCMUZ5laF8xIjMwFS5h848YOPKf-XlH39rxQ2vccppj6WHFOTMoDsaAEZSCQX1PnXhHOSZLwuaNLoVXeqU-sgCbRSbD4M8qWs2moh6NfZhWLOT2KevP9M871l_CPtW5_riFAjZWv6WWKoSTkqed8qqMB1hN6l46hQ58ibh3X0gcL6mlPP1TcsfeQIiT5SDxpRSlZA-U368z7pRZCX4aw1asg9oLZwE1lK55khZWYnkEepY8MX16sMJOLeYR6irl7q5dSbtnYev1OdDibvxWR0DJW6YOUeNhGxegdbl95izGdZj7VYxgtLxiDE4_eVhhWl-KfgQRydxlhxXgIGsu94n_k6HFgyyC_vguon9UZAttF_
+https://www.plantuml.com/plantuml/img/XLHDJyCm3BtdL-JMJHeLNoSEQ0WnQGVG9E2CejKTaPgqIho1-FKaRTCu3HENgV5xVlRpdAmj2eD7rR3YikHRBL6AHlu0UxTW-CKzLq9g9lOeJm9XE37_wx77LjVomE-uXg_5ChA6UEGzVNTWf0ADEJTYaVzcXBPrQvHh8KiWO98XzHcs1oBpkQsWUTXjSsf08lSLMoCEa5D7u8n32xZ0Mgqu6hro8-layc-YEMgdobXnLKPRZ52oMM0uBT0RSoN0efEWB9Uq0O57uni_07xKmycNcXoC31QOYTkc5PLZ4omAxetxXA1fKrgKiE84APOP2Usp2hAsveQIiPt9JHQZk2w7_puVvxWelOfhCKJ2RZYebfWCgu-p0KrfMzKH88ghFeCqDqZGOjci29ROpRIcdIvkIhupKCazpcoIBUy6WYim1Oc7YFvhTwIcblD2ijL_6AUrC-SKJAo_jDhjmbpDtr4IcovZSLloZTJIViwcqRzQ98EyEIGwlbeaqkU5c-iVHCRMe2l_Mlu2
 )
 
 
@@ -54,7 +54,7 @@ Feature -> Transformer : train, test
 deactivate Feature
 
 Transformer -> Experiment : train, test
-
+deactivate Transformer
 
 '2. Train
 Experiment -> Trainer : train()
@@ -78,9 +78,11 @@ Model -> Model : predictImpl
 Model -> ModelAPI : prediction
 deactivate Model
 
+ModelAPI -> Storage : save()
 ModelAPI -> Experiment : None
 
 deactivate ModelAPI
+deactivate Storage
 
 '4. Finish
 Experiment -> main
