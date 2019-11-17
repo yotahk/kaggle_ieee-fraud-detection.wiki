@@ -11,7 +11,7 @@ Configから注入する場合は、configにクラスを指定すれば注入�
 Transformer, Trainer, ModelAPIクラスは頻繁に入れ替えることを想定していない。従って、main()で生成しExperimentへ渡すことでDIすればよい。ただし、はじめからインスタンスがずっと存在し続けるのでイマイチかも。
 
 ## シングルトンの利用
-Log, Configはシングルトンで実装したほうが良さそう。以下のスレッドセーフ版を使う。
+Configはシングルトンで実装したほうが良さそう。以下のスレッドセーフ版を使う。
 https://blanktar.jp/blog/2016/07/python-singleton.html
 
 # 11/16
