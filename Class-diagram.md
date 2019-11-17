@@ -28,16 +28,16 @@ class Experiment{
 }
 
 'layer:3
-abstract class AbstractTransformer {
+abstract class ITransformer {
     transform()
 }
 note left:layer3
 
-abstract class AbstractTrainer {
+abstract class ITrainer {
     train()
 }
 
-abstract class AbstractModelAPI {
+abstract class IModelAPI {
     predict()
 }
 
@@ -86,14 +86,14 @@ main --> AbstractExperiment
 'layer:2
 AbstractConfig <|.. Config
 AbstractExperiment <|.. Experiment
-Experiment --> AbstractTransformer
-Experiment --> AbstractTrainer
-Experiment --> AbstractModelAPI
+Experiment --> ITransformer
+Experiment --> ITrainer
+Experiment --> IModelAPI
 
 'layer:4
-AbstractTransformer <|.. Transformer
-AbstractTrainer <|.. Trainer
-AbstractModelAPI <|.. ModelAPI
+ITransformer <|.. Transformer
+ITrainer <|.. Trainer
+IModelAPI <|.. ModelAPI
 
 'layer:deep
 Transformer --> FeatureFactory
