@@ -1,5 +1,13 @@
 メモ程度の開発日記。
 
+# 11/18
+configure.pyの実装。
+- Configをシングルトンで実装。
+- class EnvironmentConfigの廃止。
+- class StorageConfig()の設定。
+ConfigをGlobalにすると、main以外でimportした際に初期化済なのかわからず困る。。。
+やはりConfigは引数として渡す（DIする）のが正解。
+
 # 11/17
 インスタンスは全て最初に生成してしまえばよいだろのか。mainで生成するインスタンスと、そうでないものの切り分けとは？
 Factoryで生成するインスタンスはmainでは生成しないので、少し混乱している。
