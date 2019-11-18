@@ -1,2 +1,3 @@
 - logモジュールはDI不要。グローバルに参照してOK。
 - Configはc
+- mainからconfigpathを取得するところはハードコードを許す。project dirなどはconfigに入っているので、configpath取得時点ではpathの設定情報などはないため。
