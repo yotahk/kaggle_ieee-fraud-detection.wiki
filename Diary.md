@@ -11,6 +11,8 @@ create_features:
 メモリにあるならrun
 メモリにないならファイルから読む
 ファイルにもないなら異常終了
+Configを疎結合にすることは諦める。Storage, ConfigはGlobalで持ってもよいかも。
+もしくはimport configure文をif句の中に入れる。
 
 # 11/20
 config, logは密結合だが、未定義の状態でnotebookから呼び出しても問題ないように改修した。
