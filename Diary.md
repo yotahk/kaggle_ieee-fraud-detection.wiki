@@ -1,5 +1,12 @@
 メモ程度の開発日記。
 
+# 11/23
+ログについてslackへの通知と、logへの出力、consoleへの出力レベルの再考が必要。send_messageだと今の所slackにしか出ていないログがあり問題。ただし、ログに出そうと思うとlogger.info('msg...')みたいに書くことになるのでsend_messageできない。。
+出力の多さはlog(DEBUG) > console(INFO) >= slackとしたい。つまり、slackはstreamhandlerと同じように出力したい。
+mylog.pyを大規模にリファクタリング。SlackHandlerを作成し、send_messageをなくした。これによってslack通知がfile, streamと同じようにハンドリングできるように。さらにcreate_loggerまわりも刷新。configをimportしない方式に。
+かなりlog周りの理解が深まり、フォーマットも良い感じになった。疎通も確認したので、commit。
+次は学習部分を分解していく。Altgorのtrain()が理解できない。。。
+
 # 11/22
 mainは依存性をガチガチに書いてOK、それ以外は基本的に不可。具象クラスのインスタンス生成はFactory methodに閉じ込めることにする。
 データをどこの階層まで陽に出すか。
