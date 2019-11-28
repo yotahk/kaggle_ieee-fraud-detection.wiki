@@ -1,4 +1,37 @@
-メモ程度の開発日記。
+メモ程度の開発日記
+
+# 11/27
+Featureのcreate_featureでどこまでやるか。
+test, trainの行数と同じで、Key項目を持ったdataframeを返せばよいか。
+行、列の操作を交互に行う場合は単純にfeatureをconcatするだけではだめな感じ。
+例えば、
+```
+train:
+A B   C
+1 aaa hi
+2 bbb bye
+
+feature:
+A f1   f2
+1 bob  24
+2 john 21
+
+train.concat(feature)
+A B   C   f1   f2
+1 aaa hi  bob  24
+2 bbb bye john 21
+```
+行操作は、Featureが全て作り終わったらやる。
+
+それとも・・・train, testを受け取り、それに対してfeatureをつけたものを返す？これだとcreate_featureで行操作が可能なので、返却されるdfのshapeは変わる可能性がある。。が、create_featureという名前から変わってしまうのでやめたほうが良さそうだ。やはりfeatureはcolumnだけ作り、rawと行数を変えないようにしよう。
+
+そうなると、不要な行の削除はtransformerでさらに行う必要がある。
+
+あとは、shapeなどのデバッグ用の情報をどこで出すか。できるだけ下層に寄せるか、1層にまとめるか。
+できるだけ下層に寄せたほうが、メタプログラミングがしやすいので、下層に寄せる。つまりaltgor.pyやnroman.pyでできるだけdebug用のinfoを出して、足りないのを上位層で補うことで再利用する際もdebug情報が出せるので使いやすい。
+
+transformerからcreate_featuresをcallするときに、rawを渡してやることにした。
+一旦nromanの疎通を確認したが、作ったfeatureが壊れている・・・columnsがない？次はnromanの処理を見直す。
 
 # 11/26
 参照透過性と、カプセル化が競合している。引数を明示しようとすると、外から色々と命令を出す必要がある。
