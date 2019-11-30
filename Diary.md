@@ -1,5 +1,12 @@
 メモ程度の開発日記
 
+# 11/30
+11/27に決めた方針ではrawをメモリに乗せておいて、feature生成時に都度渡す方式だったがそれだと一々受け渡す必要があるのと、メモリ不足の懸念が常にある。transformer, featureでrawをそれぞれ持ち、更にfeatureは生成したfeatureを保持する必要があるため。
+それよりは明示的にrawを都度読み込んだ方がメモリ使用量を抑えられるので、設計を変更する。また、中間ファイルを出すようにしてやってデバッグをやりやすくする。
+Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためだった。df['A']はseries, df[['A']]はdataframeで抽出される。
+自作のpackageをimportし、更にその下の階層を参照できるようにするにはpackage/__init__.pyにimportを書いておく。
+trainまで疎通を確認。次はpredict, storageを実装する。
+
 # 11/27
 Featureのcreate_featureでどこまでやるか。
 test, trainの行数と同じで、Key項目を持ったdataframeを返せばよいか。
@@ -31,7 +38,8 @@ A B   C   f1   f2
 できるだけ下層に寄せたほうが、メタプログラミングがしやすいので、下層に寄せる。つまりaltgor.pyやnroman.pyでできるだけdebug用のinfoを出して、足りないのを上位層で補うことで再利用する際もdebug情報が出せるので使いやすい。
 
 transformerからcreate_featuresをcallするときに、rawを渡してやることにした。
-一旦nromanの疎通を確認したが、作ったfeatureが壊れている・・・columnsがない？次はnromanの処理を見直す。
+feature = create_feature(raw)みたいな感じで、都度都度rawを読み込んでfeatureを作る。
+一旦nromanの疎通を確認したが、作ったfeatureが壊れている・・・columnsがない？mergeでミスっているよう。次はnromanの処理を見直す。
 
 # 11/26
 参照透過性と、カプセル化が競合している。引数を明示しようとすると、外から色々と命令を出す必要がある。
