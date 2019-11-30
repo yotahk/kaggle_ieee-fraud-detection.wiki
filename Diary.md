@@ -5,7 +5,8 @@
 それよりは明示的にrawを都度読み込んだ方がメモリ使用量を抑えられるので、設計を変更する。また、中間ファイルを出すようにしてやってデバッグをやりやすくする。
 Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためだった。```df['A']```はseries, ```df[['A']]```はdataframeで抽出される。
 自作のpackageをimportし、更にその下の階層を参照できるようにするにはpackage/__init__.pyにimportを書いておく。
-trainまで疎通を確認。次はpredict, storageを実装する。
+debug modeでtrainまで疎通を確認。次はpredict, storageを実装する。
+production modeだとtrainの5fold目でmemory不足。16GBでは足りないようだ。pandas.Dataframeの持っている型をキャストするよう、改修必要。
 
 # 11/27
 Featureのcreate_featureでどこまでやるか。
