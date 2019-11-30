@@ -3,7 +3,7 @@
 # 11/30
 11/27に決めた方針ではrawをメモリに乗せておいて、feature生成時に都度渡す方式だったがそれだと一々受け渡す必要があるのと、メモリ不足の懸念が常にある。transformer, featureでrawをそれぞれ持ち、更にfeatureは生成したfeatureを保持する必要があるため。
 それよりは明示的にrawを都度読み込んだ方がメモリ使用量を抑えられるので、設計を変更する。また、中間ファイルを出すようにしてやってデバッグをやりやすくする。
-Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためだった。df['A']はseries, df[['A']]はdataframeで抽出される。
+Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためだった。```df['A']```はseries, ```df[['A']]```はdataframeで抽出される。
 自作のpackageをimportし、更にその下の階層を参照できるようにするにはpackage/__init__.pyにimportを書いておく。
 trainまで疎通を確認。次はpredict, storageを実装する。
 
