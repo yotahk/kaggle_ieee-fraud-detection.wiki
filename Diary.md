@@ -8,6 +8,8 @@ reduce_mem_usageが非常に重い。pickle/read_pickleの前後で型は保た�
 https://amalog.hateblo.jp/entry/kaggle-snippets
 ひとまず、内容の正否はともかくpredictionまで出るようになった。
 storageの実装、trainer, modelapi, modelの分担整理が必要。
+tmuxはprefix C-t
+デタッチはprefix d、アタッチはtmux a -t XXX、新規はtmux new -s XXX, 確認はtmux ls
 
 # 11/30
 11/27に決めた方針ではrawをメモリに乗せておいて、feature生成時に都度渡す方式だったがそれだと一々受け渡す必要があるのと、メモリ不足の懸念が常にある。transformer, featureでrawをそれぞれ持ち、更にfeatureは生成したfeatureを保持する必要があるため。
