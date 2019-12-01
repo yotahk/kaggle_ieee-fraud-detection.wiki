@@ -1,12 +1,21 @@
 メモ程度の開発日記
 
+# 12/1
+reduce_mem_usageを使って省メモリ化。pickle/readされても型は残っているようで、保存前or読み込み後のどちらかで実行したい。
+reduce_mem_usageが非常に重い。pickle/read_pickleの前後で型は保たれるので、columnの生成時に指定することにする。
+つまり、raw.pyと、その他column生成時に呼ぶ、最低限の構成に。これでメモリが足りなかった場合は、testデータを最初に作らない/マシンのメモリを増やす、のいずれかで対応。
+以下はよさげなノウハウが詰まっているブログ。
+https://amalog.hateblo.jp/entry/kaggle-snippets
+ひとまず、内容の正否はともかくpredictionまで出るようになった。
+storageの実装、trainer, modelapi, modelの分担整理が必要。
+
 # 11/30
 11/27に決めた方針ではrawをメモリに乗せておいて、feature生成時に都度渡す方式だったがそれだと一々受け渡す必要があるのと、メモリ不足の懸念が常にある。transformer, featureでrawをそれぞれ持ち、更にfeatureは生成したfeatureを保持する必要があるため。
 それよりは明示的にrawを都度読み込んだ方がメモリ使用量を抑えられるので、設計を変更する。また、中間ファイルを出すようにしてやってデバッグをやりやすくする。
-Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためだった。```df['A']```はseries, ```df[['A']]```はdataframeで抽出される。
+Dataframeの列数が0になってしまう問題は、dataframeから列を抽出する際にseriesで取り出してしまっていたためと判明。```df['A']```はseries, ```df[['A']]```はdataframeで抽出される。
 自作のpackageをimportし、更にその下の階層を参照できるようにするにはpackage/__init__.pyにimportを書いておく。
 debug modeでtrainまで疎通を確認。次はpredict, storageを実装する。
-production modeだとtrainの5fold目でmemory不足。16GBでは足りないようだ。pandas.Dataframeの持っている型をキャストするよう、改修必要。
+production modeで実行したところ、trainの5fold目でmemory不足。16GBでは足りないようだ。pandas.Dataframeの持っている型をキャストするよう、reduce_memory_usageを作る必要あり。
 
 # 11/27
 Featureのcreate_featureでどこまでやるか。
