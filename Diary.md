@@ -8,8 +8,9 @@ reduce_mem_usageが非常に重い。pickle/read_pickleの前後で型は保た�
 https://amalog.hateblo.jp/entry/kaggle-snippets
 ひとまず、内容の正否はともかくpredictionまで出るようになった。
 storageの実装、trainer, modelapi, modelの分担整理が必要。
-tmuxはprefix C-t
-デタッチはprefix d、アタッチはtmux a -t XXX、新規はtmux new -s XXX, 確認はtmux ls
+tmuxのprefixはC-t。デタッチはprefix d、アタッチはtmux a -t XXX、新規はtmux new -s XXX, 確認はtmux ls。
+https://cloud.google.com/compute/all-pricing?hl=ja
+メモリを増した。n1-highmem-4は上記の料金表で4core 26GBが$0.05/H！めっちゃ安い。1日120円。。。
 
 # 11/30
 11/27に決めた方針ではrawをメモリに乗せておいて、feature生成時に都度渡す方式だったがそれだと一々受け渡す必要があるのと、メモリ不足の懸念が常にある。transformer, featureでrawをそれぞれ持ち、更にfeatureは生成したfeatureを保持する必要があるため。
