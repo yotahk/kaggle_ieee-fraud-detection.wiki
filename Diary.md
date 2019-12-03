@@ -1,12 +1,17 @@
 メモ程度の開発日記
 
+# 12/3
+設定値をclass Config()のインスタンス変数に持つと、やはり汚くなる。
+やはりクラス変数として持つことにする。
+色々いじったら、None参照が多発したのでデバッグが必要。その後、できればjsonやyamlに設定ファイルを書き出したい。
+
 # 12/2
-storageの実装、trainer, modelapi, modelの分担整理をやっていく。storageについて、configやutilと同様、実行時にPATHに存在することを前提とする。インスタンスの生成はクラス内で行わないようにすることで、疎結合性を担保。
+storageの実装、trainer, modelapi, modelの分担整理をやっていく。storage.pyは、configやutilと同様、実行時にPATHに存在することを前提とする。インスタンスの生成はクラス内で行わないようにすることで、疎結合性を担保。
 ```
 kaggle competitions submit -c ieee-fraud-detection -f  data/processed/0001_submission.csv -m 'My first submit from GCP instance'
 ```
 あと、outputにisFraudしか入っていないのが問題。
-Configはインスタンスの方がよい？self.~が嫌でクラス変数として定義してきたが、初期化処理があること、マルチプロセスで実行する可能性などを考えるとインスタンス変数として持った方が良さそう。
+Configはインスタンスの方がよい？self.~が嫌でクラス変数として定義してきたが、初期化処理があること、マルチプロセスで実行する可能性などを考えるとインスタンス変数として持った方が良さそう。。
 
 # 12/1
 reduce_mem_usageを使って省メモリ化。pickle/readされても型は残っているようで、保存前or読み込み後のどちらかで実行したい。
