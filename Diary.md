@@ -4,7 +4,9 @@
 変数特にtrain, testはインスタンス変数と持っていると、メモリを食ってしまい毎回delしないといけないのが大変、かつ忘れるとメモリ不足になるのでリスクが高い。オブジェクトはできるだけステートレスにして、設定のみをスタティックに保持するのが参照透過性も高く良い。そろそろ知見が溜まってきたので、Qiitaに投稿してもよいかな。
 train, test時にTransactionID, DTを除くのはなぜだっけ？
 一旦形は正しそうなoutputが出ているので、productionコードを実行してみた。reduce_mem_usageが強い！rawの1900MB→650MB, 1677MB→565MBなので1/3以下になっている。開始11分でfeatureの作成が完了、trainingに入る。prodのtrainingは1h20minくらいかかる。
-TODO
+最後まで走ったので、#16-rebuild-architectureは完了。残りはエンハンス課題とする。
+
+## TODO
 - experiment.pyでpksの部分を改善
 - インスタンス変数に大容量データを持たないように
 - 設定ファイル周り。オプション設定・依存化・インスタンス化はconfigure, 設定値はjsonかyamlで保管する。
