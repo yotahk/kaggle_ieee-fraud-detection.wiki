@@ -1,7 +1,7 @@
 メモ程度の開発日記。
 
 # 12/6
-#16で解決したissueをclose. 残るはcreate test code. 
+#16で解決したissueをclose. 残るはcreate test codeだが、本プロジェクトは一旦終了し、次のプロジェクトを開始する。
 
 
 # 12/5
