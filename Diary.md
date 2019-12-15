@@ -1,5 +1,18 @@
 メモ程度の開発日記。
 
+# 12/15
+#18を開く。Featureスクリプトを単体実行できるようにするissue. その後、1th solutionの再現を行う。
+各スクリプトは、自分とROOTDIRの相対位置を保持する。
+Taskは以下。
+- raw, altgorでlightgbmのmain正常終了を確認
+- ログを退避
+- rawを修正、単体実行
+  - ディレクトリ周りの設定は、argparseでROOTDIRを渡せばよさそう。
+- mainからTransformer切り離し？必要に応じて。
+- main正常終了を確認、ログのdiff確認
+- altgorを修正、単体実行
+- main正常終了を確認、ログのdiff確認
+
 # 12/12
 リポジトリ名を変更、再度アーキテクチャの見直し。
 hakubishin3/kaggle_ieeeを参考に、featureスクリプトの単体実行性を上げることにする。
