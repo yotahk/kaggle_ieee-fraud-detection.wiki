@@ -1,7 +1,11 @@
 メモ程度の開発日記。
 
+# 12/16
+gold solutionの再現に取りかかる。
+magic featureは実装したが、なんか列数が多い。次はmodelまわり。あと、featureの単体実行時にloggerを生成してconsoleにoutputしたい。
+
 # 12/15
-#18を開く。Featureスクリプトを単体実行できるようにするissue. その後、1th solutionの再現を行う。
+#18を開く。Featureスクリプトを単体実行できるようにするissue. その後、1st solutionの再現を行う。
 各スクリプトは、自分とROOTDIRの相対位置を保持する。
 Taskは以下。
 - raw, altgorでlightgbmのmain正常終了を確認
