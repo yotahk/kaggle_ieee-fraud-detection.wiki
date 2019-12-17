@@ -1,5 +1,10 @@
 メモ程度の開発日記。
 
+# 12/17
+列数が多い原因を調査。read_csvで、読み込む列指定が抜けていた。それでもcolsが174列なので、Kaggleに上がっているNotebookの結果よりも少なくなってしまう。。。自分で作ったraw_train, test.pklをinputにすると再現できないので、csvをinputにして再現。
+また、featureの実装スクリプトのif __name__=__main__を改善。CLIから実行するときに、loggerを設定。また、強制上書きオプション--forceを読み込めるよう改善。
+Notebookより少し多いが、magic_featureのuid系を生成できた。次は多く出ている理由を確認する。また、これを使って学習。
+
 # 12/16
 gold solutionの再現に取りかかる。
 magic featureは実装したが、なんか列数が多い。次はmodelまわり。あと、featureの単体実行時にloggerを生成してconsoleにoutputしたい。
