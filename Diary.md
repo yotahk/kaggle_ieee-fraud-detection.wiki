@@ -1,5 +1,17 @@
 メモ程度の開発日記。
 
+# 12/18
+https://www.kaggle.com/c/ieee-fraud-detection/discussion/108575
+rawデータ読み込み後のlabel encodingを抜かしていたため、booleanなどが読めていなかった。
+また、必要な列をフィルタするタイミングが1st placeの人のNotebookではわかりづらく、あったりなかったりで列数差異が出ていた。
+以下は未だにdropする理由がわからない・・・が、一旦公開されているNotebookと多分同じ特徴量magicが作れたのでよしとする。
+次はxgbの実装。
+```magic.py:python
+# Why drop these???
+    cols_to_drop += ['D6', 'D7', 'D8', 'D9', 'D12', 'D13', 'D14']
+    cols_to_drop += ['TransactionDT', 'DT_M', 'day', 'uid']
+```
+
 # 12/17
 列数が多い原因を調査。read_csvで、読み込む列指定が抜けていた。それでもcolsが174列なので、Kaggleに上がっているNotebookの結果よりも少なくなってしまう。。。自分で作ったraw_train, test.pklをinputにすると再現できないので、csvをinputにして再現。
 また、featureの実装スクリプトのif __name__=__main__を改善。CLIから実行するときに、loggerを設定。また、強制上書きオプション--forceを読み込めるよう改善。
