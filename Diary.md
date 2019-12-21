@@ -9,6 +9,7 @@ modelはclassifierの実装クラスを保持し、X_train, y_train, X_val, y_va
 modelapiはtest用のfeatureセットを受け取り、そのままX_train=test_featureを使ってmodelに投入、predictを返す。
 結果の保存はtrainer, modelapiに命令する。
 GCPのインスタンスにstartup-script, shutdown-scriptを設定。シェルスクリプトでhostnameを取得する方法に手こずったが、```export HOSTNAME=`hostname` ```でいけた。hostnameコマンドで取得した値を変数に突っ込んで、```$HOSTNAME```で参照すればOK。
+Qiitaの記事に記載しておきたい。
 
 # 12/18
 https://www.kaggle.com/c/ieee-fraud-detection/discussion/108575
