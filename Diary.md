@@ -1,5 +1,15 @@
 メモ程度の開発日記。
 
+# 12/21
+XGBのモデルを実装し、疎通ランを実行。
+pathlibでhomeを取得するには、```p=pathlib.Path().home()```。
+trainer, modelapiクラスの使い方がわかってきた。
+trainerは、train用のfeatureセットを受け取り、foldに分けて（featureのtrainを、学習用のtrainとvalidationデータに分割する）、modelにわたす。
+modelはclassifierの実装クラスを保持し、X_train, y_train, X_val, y_valを受け取ってcls.fitする。
+modelapiはtest用のfeatureセットを受け取り、そのままX_train=test_featureを使ってmodelに投入、predictを返す。
+結果の保存はtrainer, modelapiに命令する。
+GCPのインスタンスにstartup-script, shutdown-scriptを設定。シェルスクリプトでhostnameを取得する方法に手こずったが、```export HOSTNAME=`hostname` ```でいけた。hostnameコマンドで取得した値を変数に突っ込んで、```$HOSTNAME```で参照すればOK。
+
 # 12/18
 https://www.kaggle.com/c/ieee-fraud-detection/discussion/108575
 rawデータ読み込み後のlabel encodingを抜かしていたため、booleanなどが読めていなかった。
