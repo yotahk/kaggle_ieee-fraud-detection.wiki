@@ -10,6 +10,7 @@ modelapiはtest用のfeatureセットを受け取り、そのままX_train=test_
 結果の保存はtrainer, modelapiに命令する。
 GCPのインスタンスにstartup-script, shutdown-scriptを設定。シェルスクリプトでhostnameを取得する方法に手こずったが、```export HOSTNAME=`hostname` ```でいけた。hostnameコマンドで取得した値を変数に突っ込んで、```$HOSTNAME```で参照すればOK。
 Qiitaの記事に記載しておきたい。
+0002_submission.csvをsubmitしたが、PublicLB 0.942728しかない。やはりfeature生成が不完全なのか。学習についてのデバッグを回していく必要がある。
 
 # 12/18
 https://www.kaggle.com/c/ieee-fraud-detection/discussion/108575
