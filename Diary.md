@@ -1,5 +1,8 @@
 メモ程度の開発日記。
 
+# 12/22
+base_model, trainer modelapiを導入する。
+
 # 12/21
 XGBのモデルを実装し、疎通ランを実行。
 pathlibでhomeを取得するには、```p=pathlib.Path().home()```。
