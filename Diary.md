@@ -1,7 +1,16 @@
 メモ程度の開発日記。
 
 # 12/22
-base_model, trainer modelapiを導入する。
+やること
+[x] ModelのTYPEごとにクラス名、ファイル名を変える。
+[x] modelまわりに基底クラスを導入する。
+[x] modelをsave, loadできるようにする。
+[ ] lightgbmのmodelをtrainer, modelapiに分離する。
+[ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
+[ ] configのロジックをconfigureに寄せる。
+[ ] configの先頭4文字のみを見るようにする。
+[ ] configをjsonにする。
+[ ] submissionにナンバリングが出るようにする。
 
 # 12/21
 XGBのモデルを実装し、疎通ランを実行。
