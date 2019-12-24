@@ -1,16 +1,20 @@
 メモ程度の開発日記。
 
-# 12/22
-やること
-[x] ModelのTYPEごとにクラス名、ファイル名を変える。
-[x] modelまわりに基底クラスを導入する。
-[x] modelをsave, loadできるようにする。
+# 12/23
+lightgbmを使うときにfit, trainのメソッドの違いがわからない。
+→lgb.LGBMClassifier.fitはscikit-learn準拠、lgb.trainは独自規格。ただし対応するscikit-learnのバージョンが古いようなので、lightgbm固有のメソッドtrainで実装していったほうが良さそう。他の人のnotebookもそうなっているので。
 [ ] lightgbmのmodelをtrainer, modelapiに分離する。
 [ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
 [ ] configのロジックをconfigureに寄せる。
 [ ] configの先頭4文字のみを見るようにする。
 [ ] configをjsonにする。
 [ ] submissionにナンバリングが出るようにする。
+
+# 12/22
+やること
+[x] ModelのTYPEごとにクラス名、ファイル名を変える。
+[x] modelまわりに基底クラスを導入する。
+[x] modelをsave, loadできるようにする。
 
 # 12/21
 XGBのモデルを実装し、疎通ランを実行。
