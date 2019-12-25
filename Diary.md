@@ -1,8 +1,15 @@
 メモ程度の開発日記。
 
+# 12/25
+今はmodelをtrainerで生成しているが、experimentで生成して渡してあげたいかも。
+https://blog.amedama.jp
+この人のブログはソースコードをかなり公開しており、かつシステム化されているので使いやすい。
+model, trainer, modelapiの切り分けやメソッドの作り方が大体わかった。もう少しこの辺のクラスをブラッシュアップする。
+early_stopping_roundsはmodelに直接引数として渡さないといけない。(paramsで渡すとなぜかbest_iterationsがNoneになってしまうので)。ひとまずmagic+lightgbmで疎通確認。commit。
+
 # 12/23
 lightgbmを使うときにfit, trainのメソッドの違いがわからない。
-→lgb.LGBMClassifier.fitはscikit-learn準拠、lgb.trainは独自規格。ただし対応するscikit-learnのバージョンが古いようなので、lightgbm固有のメソッドtrainで実装していったほうが良さそう。他の人のnotebookもそうなっているので。
+→lgb.LGBMClassifier.fitはscikit-learn準拠、lgb.trainは独自規格。fitの方が渡せる変数が多い？ドキュメントが充実しているよう。。
 [ ] lightgbmのmodelをtrainer, modelapiに分離する。
 [ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
 [ ] configのロジックをconfigureに寄せる。
