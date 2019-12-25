@@ -5,7 +5,7 @@
 https://blog.amedama.jp
 この人のブログはソースコードをかなり公開しており、かつシステム化されているので使いやすい。
 model, trainer, modelapiの切り分けやメソッドの作り方が大体わかった。もう少しこの辺のクラスをブラッシュアップする。
-early_stopping_roundsはmodelに直接引数として渡さないといけない。(paramsで渡すとなぜかbest_iterationsがNoneになってしまうので)。ひとまずmagic+lightgbmで疎通確認。commit。
+early_stopping_roundsはmodelに直接引数として渡さないといけない。(paramsで渡すとなぜかbest_iterationsがNoneになってしまうので)。ひとまずmagic+lightgbmで疎通確認。isFraudが入っていないので、次はここのデバッグ。
 
 # 12/23
 lightgbmを使うときにfit, trainのメソッドの違いがわからない。
