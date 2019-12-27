@@ -1,19 +1,30 @@
 メモ程度の開発日記。
 
 # 12/27
-ここまでの完走実績: 
+完走実績まとめ: Public LB
 - 0000_lgb_skl_nroman 0.935390
 - 0001_lgb_nroman 0.941629
 - 0002_xgb_magic 0.942728
+- 0003_magic_lgb 0.958766
+0003でGold圏に入った！Public LB > 0.946627. 
+Commitしてissue#20をclose. 
+
+[ ] train.logに値が出るように、loggerをcallbackへ渡す。
+lgb_model.pyに実装。問題なく動くが、loggerのformatがlightgbm標準出力と合っていないのでレイアウトが汚い。
 
 細かいエンハンス的課題たち。。。
+[ ] debug modeのときはデバッグ用の少量データセットを用意する。目標は1experimentあたり20秒。
+[ ] 各スクリプトは単独実行可能なようにする。
 [ ] tensorflowのNNモデルを入れてみる。
-[ ] train.logに値が出るように、loggerをcallbackへ渡す。
 [ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
 [ ] configのロジックをconfigureに寄せる。
 [ ] configの先頭4文字のみを見るようにする。
 [ ] configをjsonにする。
 [ ] submissionにナンバリングが出るようにする。
+
+LightGBM
+https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.LGBMClassifier.html#lightgbm.LGBMClassifier.fit
+https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.train.html#lightgbm.train
 
 # 12/26
 isFraudのあたりでreturnの設定ミスがあったので、結果が出力されていなかっただけだった。簡単にデバッグして、xgb+magicでconsistencyを確認。また、lgb+nromanでも実行完了。
