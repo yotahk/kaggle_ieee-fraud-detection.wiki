@@ -1,15 +1,29 @@
 メモ程度の開発日記。
 
+# 12/27
+ここまでの完走実績: 
+0000_lgb_skl_nroman
+0001_lgb_nroman
+0002_xgb_magic
+
+細かいエンハンス的課題たち。。。
+[ ] tensorflowのNNモデルを入れてみる。
+[ ] train.logに値が出るように、loggerをcallbackへ渡す。
+[ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
+[ ] configのロジックをconfigureに寄せる。
+[ ] configの先頭4文字のみを見るようにする。
+[ ] configをjsonにする。
+[ ] submissionにナンバリングが出るようにする。
+
 # 12/26
-isFraudのあたりでreturnの設定ミスがあったので、結果が出力されていなかっただけだった。簡単にデバッグして、xgb+magicでconsistencyを確認。また、lgb+nromanでは
-次はtensorflowのNNモデルを入れてみる。
+isFraudのあたりでreturnの設定ミスがあったので、結果が出力されていなかっただけだった。簡単にデバッグして、xgb+magicでconsistencyを確認。また、lgb+nromanでも実行完了。
 configをjsonなどに変更し、設定値(feature, model)を表示する。
 lightgbm.trainとlightgbm.fitの違いは以下。
 https://teratail.com/questions/198971
 
-繰り返し回数の指定をtrainはnum_boost_roundで、fitはn_estimatorsで行う。
 LightGBMのn_estimatorsは構築する決定木の数を表している。
-そのため、木を増やせば当然精度は上がる。n_estimatorsを下げても既に計算済みなので、精度の向上はないためハイパラチューニングの対象にしてはいけない。
+決定僕の数について、lighbgbm.trainはnum_boost_roundで、lightgbm.LGBMClassifier.fitはn_estimatorsで行う。
+そのため、木を増やせば当然精度は上がる。n_estimatorsを下げても既に計算済みで、精度の向上はないためハイパラチューニングの対象にしてはいけない。
 以下のサイトはパラメータ設定のノウハウを習得できてありがたい。
 https://amalog.hateblo.jp/entry/hyper-parameter-search
 
@@ -30,12 +44,6 @@ early_stopping_roundsはmodelに直接引数として渡さないといけない
 lightgbmを使うときにfit, trainのメソッドの違いがわからない。
 →lgb.LGBMClassifier.fitはscikit-learn準拠、lgb.trainは独自規格。fitの方が渡せる変数が多い？ドキュメントが充実しているよう。。
 [x] lightgbmのmodelをtrainer, modelapiに分離する。
-[ ] train.logに値が出るように、loggerをcallbackへ渡す。
-[ ] modelapiはset_modelをなくし、initでsetするか、loadするかにする。(予測時はmodel決まっているはず・・・？)
-[ ] configのロジックをconfigureに寄せる。
-[ ] configの先頭4文字のみを見るようにする。
-[ ] configをjsonにする。
-[ ] submissionにナンバリングが出るようにする。
 
 # 12/22
 やること
