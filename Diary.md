@@ -2,9 +2,9 @@
 
 # 12/27
 ここまでの完走実績: 
-0000_lgb_skl_nroman
-0001_lgb_nroman
-0002_xgb_magic
+- 0000_lgb_skl_nroman 0.935390
+- 0001_lgb_nroman 0.941629
+- 0002_xgb_magic 0.942728
 
 細かいエンハンス的課題たち。。。
 [ ] tensorflowのNNモデルを入れてみる。
