@@ -4,18 +4,20 @@
 isFraudのあたりでreturnの設定ミスがあったので、結果が出力されていなかっただけだった。簡単にデバッグして、xgb+magicでconsistencyを確認。また、lgb+nromanでは
 次はtensorflowのNNモデルを入れてみる。
 configをjsonなどに変更し、設定値(feature, model)を表示する。
-lightgbm.trainとlightgbm.fitの違いは、https://teratail.com/questions/198971。
+lightgbm.trainとlightgbm.fitの違いは以下。
+https://teratail.com/questions/198971
+
 繰り返し回数の指定をtrainはnum_boost_roundで、fitはn_estimatorsで行う。
 LightGBMのn_estimatorsは構築する決定木の数を表している。
 そのため、木を増やせば当然精度は上がる。n_estimatorsを下げても既に計算済みなので、精度の向上はないためハイパラチューニングの対象にしてはいけない。
 以下のサイトはパラメータ設定のノウハウを習得できてありがたい。
 https://amalog.hateblo.jp/entry/hyper-parameter-search
-あとは、DNNの実装は大変な模様。
+
+DNNの実装は大変な模様。
 https://www.slideshare.net/TakujiTahara/20190713-kaggle-tokyo-meetup-lt-nn-no-gokigentori-tawara-155334755?ref=https://amalog.hateblo.jp/
+
 Troubleshooting Deep Neural Networks:
 http://josh-tobin.com/troubleshooting-deep-neural-networks.html
-
-
 
 # 12/25
 今はmodelをtrainerで生成しているが、experimentで生成して渡してあげたいかも。
