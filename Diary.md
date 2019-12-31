@@ -1,5 +1,9 @@
 メモ程度の開発日記。
 
+# 12/31
+#22を立ち上げた。lgb, lgb_skl, xgbについてtrainの記録を出力することを目指す。
+詳細はissue
+
 # 12/27
 完走実績まとめ: Public LB
 - 0000_lgb_skl_nroman 0.935390
@@ -10,9 +14,10 @@
 Commitしてissue#20をclose. 
 
 [ ] train.logに値が出るように、loggerをcallbackへ渡す。
-lgb_model.pyに実装。問題なく動くが、loggerのformatがlightgbm標準出力と合っていないのでレイアウトが汚い。
+lgb_model.pyに実装してみた。問題なく動くが、loggerのformatがlightgbm標準出力と合っていないのでレイアウトが汚い。
+issueとして立てて実装する。
 
-細かいエンハンス的課題たち。。。
+細かいエンハンス的課題たち。
 [ ] debug modeのときはデバッグ用の少量データセットを用意する。目標は1experimentあたり20秒。
 [ ] 各スクリプトは単独実行可能なようにする。
 [ ] tensorflowのNNモデルを入れてみる。
