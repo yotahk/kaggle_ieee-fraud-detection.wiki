@@ -1,19 +1,50 @@
 メモ程度の開発日記。
 
+# 1/2
+configの実装で悩み、configはdict, アクセスはattribute(dot)でできるようにラッパーを作成した。
+結果、実装はかなりいい感じになった。dictで持っておくと、func(**kwargs)で展開できる。
+次はmodelをexperimentで直接実装、trainer, modelapiを同ファイルにまとめる、experimentのconfigの持ち方を決める。
+
+# 1/1
+使ったfeatureとmodelのパラメータがわかれば大体再現性は担保できる。
+model1クラスに全てまとめる？modelapiは不要な気がする。
+Kaggleで勝つ〜を見ていたところ、スクリプトは分割しすぎない方が再現性を担保できるとのことだった。
+experimentを作り、そこに直接transfromer, modelを載せた方が良さそう。
+テストの簡単さや、疎結合性は無視して再現性を重視することにする。
+issue#22のlgb, xgbを作り直し。
+exp_0001_xgb_nroman.py
+cfg_0001.py
+この2つをinputにする。
+expの流れ
+create_logger
+configure
+transform
+train(model_path)
+model.predict.save
+
+def train():
+if isLatest(model_path):
+  model = pd.load_pickle(model_path)
+  return model
+model = XXXClassifier.fit()
+return model
+
 # 12/31
 #22を立ち上げた。lgb, lgb_skl, xgbについてtrainの記録を出力することを目指す。
-詳細はissue
+詳細はissueのTasksを参照。callback関数はmodelで定義する。必要な引数をtrainerから渡す。Foldなど。
 
 # 12/27
 完走実績まとめ: Public LB
-- 0000_lgb_skl_nroman 0.935390
-- 0001_lgb_nroman 0.941629
+- 0000_lgb_nroman 0.941629
+- 0001_lgb_skl_nroman 0.935390
 - 0002_xgb_magic 0.942728
 - 0003_magic_lgb 0.958766
+- 0004_lgb+nroman 0.935764
+- 0005_xgb+magic 0.922868
 0003でGold圏に入った！Public LB > 0.946627. 
 Commitしてissue#20をclose. 
 
-[ ] train.logに値が出るように、loggerをcallbackへ渡す。
+[x] train.logに値が出るように、loggerをcallbackへ渡す。
 lgb_model.pyに実装してみた。問題なく動くが、loggerのformatがlightgbm標準出力と合っていないのでレイアウトが汚い。
 issueとして立てて実装する。
 
