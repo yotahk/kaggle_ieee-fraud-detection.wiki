@@ -1,9 +1,18 @@
 メモ程度の開発日記。
 
+# 1/3
+抽象化プログラミングは変更が少ないことを前提としないと、再現性の担保が難しい。
+今更だが、共通モジュールはできるだけ変更しないこと。。。
+再現性がなくなってしまう可能性があるので、十分に注意。
+foldの途中でpreemnptされる場合、fitで経過がわからない問題。
+
 # 1/2
 configの実装で悩み、configはdict, アクセスはattribute(dot)でできるようにラッパーを作成した。
 結果、実装はかなりいい感じになった。dictで持っておくと、func(**kwargs)で展開できる。
-次はmodelをexperimentで直接実装、trainer, modelapiを同ファイルにまとめる、experimentのconfigの持ち方を決める。
+
+- trainer, modelapiを同ファイルにまとめてexperimentに移植
+- modelをexperimentに移植
+- experimentのconfigの持ち方を決める。
 
 # 1/1
 使ったfeatureとmodelのパラメータがわかれば大体再現性は担保できる。
