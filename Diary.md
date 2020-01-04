@@ -1,18 +1,28 @@
 メモ程度の開発日記。
 
+# 1/4
+環境のブラッシュアップ。dotfilesの修正でプロンプト、ls_colorsの設定。
+ローカルにstartup_kpm-dev1.sh, shutdown_kpm-dev1.shを作成。インスタンス起動時にIPを取得して、自動でATOMの.ftpconfigを更新するようにできた。
+インスタンス起動から大体20秒待てば、ssh可能になる。
+
 # 1/3
 抽象化プログラミングは変更が少ないことを前提としないと、再現性の担保が難しい。
 今更だが、共通モジュールはできるだけ変更しないこと。。。
 再現性がなくなってしまう可能性があるので、十分に注意。
-foldの途中でpreemnptされる場合、fitで経過がわからない問題。
+withブロックを計測するようにした。
+- [ ] fold毎の時間が出ていない。
+- [ ] ログに引数を表示する。
+- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
+- [ ] fitではなく、trainを使う。
+- [ ] 最後のfitで経過がわからない
+- [ ] xgbも移植する。
 
 # 1/2
 configの実装で悩み、configはdict, アクセスはattribute(dot)でできるようにラッパーを作成した。
 結果、実装はかなりいい感じになった。dictで持っておくと、func(**kwargs)で展開できる。
-
-- trainer, modelapiを同ファイルにまとめてexperimentに移植
-- modelをexperimentに移植
-- experimentのconfigの持ち方を決める。
+- [x] trainer, modelapiを同ファイルにまとめてexperimentに移植
+- [x] modelをexperimentに移植
+- [x] experimentのconfigの持ち方を決める。
 
 # 1/1
 使ったfeatureとmodelのパラメータがわかれば大体再現性は担保できる。
