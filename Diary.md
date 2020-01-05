@@ -7,6 +7,7 @@ Fold数が小さい?10万点のデータセットなので足りないことは�
 TimeSeriesSplitを使っているところもなぜかわからない・・・
 初心に戻り、Chris DelotteのNotebookを再現することを目指す。
 https://www.kaggle.com/cdeotte/xgb-fraud-with-magic-0-9600
+IEEEは、uidをいかに求めるかが重要だったようだ。
 - [ ] fitではなく、trainを使う。
 - [ ] feature importanceとかを保存する。
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
