@@ -1,9 +1,29 @@
 メモ程度の開発日記。
 
+# 1/5
+validationが変動する理由がわからない。。。がそれ以上に今やっている学習方法がよくわかっていない。
+TimeSeriesSplitしているが、意味あるのか？
+Fold数が小さい?10万点のデータセットなので足りないことはないと思うが・・・
+TimeSeriesSplitを使っているところもなぜかわからない・・・
+初心に戻り、Chris DelotteのNotebookを再現することを目指す。
+https://www.kaggle.com/cdeotte/xgb-fraud-with-magic-0-9600
+- [ ] fitではなく、trainを使う。
+- [ ] feature importanceとかを保存する。
+- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
+
+
 # 1/4
 環境のブラッシュアップ。dotfilesの修正でプロンプト、ls_colorsの設定。
-ローカルにstartup_kpm-dev1.sh, shutdown_kpm-dev1.shを作成。インスタンス起動時にIPを取得して、自動でATOMの.ftpconfigを更新するようにできた。
-インスタンス起動から大体20秒待てば、ssh可能になる。
+ローカルにstartup_kpm-dev1.sh, shutdown_kpm-dev1.shを作成。インスタンス起動時にIPを取得して、自動でAtomの.ftpconfigを更新するようにできた。
+インスタンス起動から大体20秒待てば、ssh可能になることがわかった。
+インスタンスのstartup-scriptにdatetimectlでタイムゾーン設定を追加。
+QiitaにABEJAの記事を投稿。
+0008でXGBを実装。overfit気味だったため、色々とパラメータをいじって理解を深める。max_depthを6->4にしたら、overfit傾向が緩和された。
+- [x] main.logにVERSION出るように修正。
+- [x] fold毎の時間を出す。
+- [x] ログに引数を表示する。-> 不要。pdbでできる。
+- [x] 最後のfitで経過がわからない。-> callbackはevalがあるときにのみ発生するeval_resultを表示するためにあるので、残念ながら経過は見えない。
+- [x] xgbも移植する。
 
 # 1/3
 抽象化プログラミングは変更が少ないことを前提としないと、再現性の担保が難しい。
@@ -11,12 +31,6 @@
 再現性がなくなってしまう可能性があるので、十分に注意。
 withブロックを計測するようにした。
 0007_lgbはconsistency確認できた。
-- [ ] fold毎の時間が出ていない。
-- [ ] ログに引数を表示する。
-- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
-- [ ] fitではなく、trainを使う。
-- [ ] 最後のfitで経過がわからない
-- [ ] xgbも移植する。
 
 # 1/2
 configの実装で悩み、configはdict, アクセスはattribute(dot)でできるようにラッパーを作成した。
