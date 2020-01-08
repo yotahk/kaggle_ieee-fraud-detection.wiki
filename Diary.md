@@ -11,6 +11,12 @@ https://github.com/wakamezake/Titanic_submit_script
 フォルダ構成はこれに合わせたい
 https://upura.hatenablog.com/entry/2018/12/28/225234
 
+ieee 1st place solution解説
+part1
+https://www.kaggle.com/c/ieee-fraud-detection/discussion/111284
+part2
+https://www.kaggle.com/c/ieee-fraud-detection/discussion/111308
+
 # 1/5
 validationが変動する理由がわからない。。。がそれ以上に今やっている学習方法がよくわかっていない。
 TimeSeriesSplitしているが、意味あるのか？
