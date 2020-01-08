@@ -1,5 +1,16 @@
 メモ程度の開発日記。
 
+# 1/6
+GitのソースをそのままKaggleで実行する方法
+サブフォルダがあったときにうまく動くのかは検証必要。
+https://www.kaggle.com/wakamezake/titanic-submission-sample/output
+https://qiita.com/wakame1367/items/a41708c970932c2c724f
+https://github.com/lopuhin/kaggle-script-template
+https://github.com/wakamezake/Titanic_submit_script
+
+フォルダ構成はこれに合わせたい
+https://upura.hatenablog.com/entry/2018/12/28/225234
+
 # 1/5
 validationが変動する理由がわからない。。。がそれ以上に今やっている学習方法がよくわかっていない。
 TimeSeriesSplitしているが、意味あるのか？
