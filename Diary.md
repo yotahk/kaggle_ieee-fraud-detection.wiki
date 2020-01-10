@@ -1,5 +1,43 @@
 メモ程度の開発日記。
 
+# 1/10
+やっぱり自分のディレクトリ構成が一番。
+ただ、基本的にはソースコードをトップとしたい。
+modelは重くなりがちなので、Gitでは管理しない。あくまで計算が途中で終了してしまったときのフォロー用。
+logは後処理加工するものはmainの外に、後処理しないならできるだけmainに出す。
+以下の改善を加える。
+- .smallデータセットの作成。base_featureに追加。
+- フォルダ名のsを除く
+- run以外をutilに入れる
+- datasetのDLはシェルスクリプトを作る
+- submitはシェルスクリプトを作る
+- シェルはmakeから走らせる
+- ROOTDIR廃止。相対パスで書く。
+- feature importanceとかを保存する。
+```
+data/model *ignore
+data/submission *ignore
+data/raw *ignore
+data/feature *ignore
+
+log/train_0000.tsv
+log/main_0000.log
+log/importance_0000.json
+log/params_0000.json
+
+util
+feature
+config
+
+run0000.py
+...
+run9999.py
+```
+その他エンハンス課題
+- fitではなく、trainを使う。
+- foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
+- 1stを再現
+
 # 1/9
 ディレクトリ、実行環境について再考。
 GitのソースをそのままKaggleで実行する方法が、ディレクトリ指定の問題でうまく動いていない模様。
@@ -32,10 +70,6 @@ TimeSeriesSplitを使っているところもなぜかわからない・・・
 初心に戻り、Chris DelotteのNotebookを再現することを目指す。
 https://www.kaggle.com/cdeotte/xgb-fraud-with-magic-0-9600
 IEEEは、uidをいかに求めるかが重要だったようだ。
-- [ ] fitではなく、trainを使う。
-- [ ] feature importanceとかを保存する。
-- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
-
 
 # 1/4
 環境のブラッシュアップ。dotfilesの修正でプロンプト、ls_colorsの設定。
