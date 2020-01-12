@@ -1,5 +1,36 @@
 メモ程度の開発日記。
 
+# 1/12
+### Trainerクラスは必要か？
+できるだけ**状態を保持しない**ようにしたい。特に可変な値はデバッグ、テストが大変なため。関数型を意識する。
+Modelクラスはclfをsave, loadする都合上仕方ないので保持を認める。
+importanceとかのメトリックを保存したい。
+→methodでもできる
+TrainerConfigをそのまま受け取ってほしい。
+→渡すものない。もはやn_splitだけなので、methodでよい
+
+### modelの切り替え
+model, featureの切り替えは必要。
+→modelはconfigからswitchできるようにするため、factoryを作る。
+factory.create_model(type, dict:params)で呼んで、
+newするときにdictをすべて展開して渡す。
+```
+modelfactory = ModelFactory()
+model = modelfactory.get_model(type, c_model)
+->return LightGBMModel(c_model)
+```
+- model.config.TYPE, model.config.paramsとすればmodelの外から取得可能。
+- model.save(prefix='aaa')すると、model.config.model_dir/model_name_VERSION_prefixみたいなとこに保存される。
+
+### modelのparamsをいつ渡すか？
+→model生成時に渡す。固定値なので、最初にわたすのがベスト。
+mainからtrain()が呼ばれるときはparamsを渡さず、trainに関わる引数のみ渡す。
+main.trainがparamsを必要とする場合は、modelが持っているparamsを参照する。
+
+# 1/11
+ディレクトリ変更を一気に完了させた。
+始めに細かくタスクを洗い出すこと、こまめにcommitすること、baseline構築が重要。
+
 # 1/10
 やっぱり自分のディレクトリ構成が一番。
 ただ、基本的にはソースコードをトップとしたい。
