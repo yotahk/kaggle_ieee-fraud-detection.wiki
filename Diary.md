@@ -7,7 +7,9 @@ flowlightを参考にした。とにかくシンプルに、冪等性を重視�
 islatestをutil化する。
 ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
 split_X_yがやっていることを解明する。
-save, loadは基本的にrunでやる。次のissueはrepositoryの作成。
+save, loadは基本的にrunでやる。
+modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
+次のissueはrepositoryの作成。
 
 # 1/12
 ### Trainerクラスは必要か？
