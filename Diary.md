@@ -12,6 +12,7 @@ modelのsave, loadはjsonでできるみたい。できるだけネイティブ�
 optionをログに吐く。
 configをjsonにする。
 configにrepository:dictを作って、できるだけパスを指定する。
+feature_importanceの出力に苦戦。。。dataframeのindexが意味わからない。
 
 # 1/12
 ### Trainerクラスは必要か？
