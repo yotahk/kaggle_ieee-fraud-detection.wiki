@@ -6,10 +6,12 @@
 flowlightを参考にした。とにかくシンプルに、冪等性を重視。インスタンスに設定は持たせても良いが、できる限り状態を持たせない。
 islatestをutil化する。
 ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
-split_X_yがやっていることを解明する。
+split_X_yがやっていることを解明する。pandasのindexの使い方がわからない。
 save, loadは基本的にrunでやる。
 modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
-次のissueはrepositoryの作成。
+optionをログに吐く。
+configをjsonにする。
+configにrepository:dictを作って、できるだけパスを指定する。
 
 # 1/12
 ### Trainerクラスは必要か？
