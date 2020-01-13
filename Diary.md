@@ -3,6 +3,7 @@
 # 1/13
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
 無事完了。modelにはtrainのみと、train_and_validateの2種類を実装。
+flowlightを参考にした。
 
 # 1/12
 ### Trainerクラスは必要か？
