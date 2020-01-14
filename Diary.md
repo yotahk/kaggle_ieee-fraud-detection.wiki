@@ -1,5 +1,9 @@
 メモ程度の開発日記。
 
+# 1/15
+- [ ] 不要なprint文をgrep, 削除
+- [ ] #30をクローズ
+
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
 ndarrayをdataframeに保存して、行名、列名まで付与するのが目標。
@@ -8,6 +12,8 @@ ndarrayをdataframeに保存して、行名、列名まで付与するのが目�
 - [x] 列名を付与する
 - [x] 行名を付与する
 - [x] index, set_index, reset_indexの使い方
+feature_importanceの保存、dataframe, np.arrayの使い方、pdbの使い方がわかった。
+基礎を勉強することは回り道のように見えて、効率化にかなり役立つ。
 
 # 1/13
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
