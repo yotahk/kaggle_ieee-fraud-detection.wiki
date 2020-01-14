@@ -3,10 +3,11 @@
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
 ndarrayをdataframeに保存して、行名、列名まで付与するのが目標。
-- [ ] ndarrayを作る
-- [ ] ndarrayをそのままdataframeに変換する
-- [ ] 列名を付与する
-- [ ] 行名を付与する
+- [x] ndarrayを作る
+- [x] ndarrayをそのままdataframeに変換する
+- [x] 列名を付与する
+- [x] 行名を付与する
+- [x] index, set_index, reset_indexの使い方
 
 # 1/13
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
