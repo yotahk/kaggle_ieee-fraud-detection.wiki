@@ -1,5 +1,13 @@
 メモ程度の開発日記。
 
+# 1/14
+numpy.ndarray, pandas.Dataframeの練習を行う。
+ndarrayをdataframeに保存して、行名、列名まで付与するのが目標。
+- [ ] ndarrayを作る
+- [ ] ndarrayをそのままdataframeに変換する
+- [ ] 列名を付与する
+- [ ] 行名を付与する
+
 # 1/13
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
 無事完了。modelにはtrainのみと、train_and_validateの2種類を実装。
