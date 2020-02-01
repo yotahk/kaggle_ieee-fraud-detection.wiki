@@ -19,11 +19,11 @@ feature_importanceの保存、dataframe, np.arrayの使い方、pdbの使い方�
 # 1/13
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
 無事完了。modelにはtrainのみと、train_and_validateの2種類を実装。
-flowlightを参考にした。とにかくシンプルに、冪等性を重視。インスタンスに設定は持たせても良いが、できる限り状態を持たせない。
-islatestをutil化する。
-ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
+flowlightを参考にした。とにかくシンプルに、冪等性を重視。インスタンスに固定変数は持たせても良いが、できる限り可変変数を持たせない。
+- [ ] islatestをutil化する。
+- [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
 split_X_yがやっていることを解明する。pandasのindexの使い方がわからない。
-save, loadは基本的にrunでやる。
+save, loadは基本的にrunでやる。〇〇handlerみたいなクラスは作らず、mainからやったほうがよい。
 feature_importanceの出力に苦戦。。。dataframeのindexが意味わからない。
 - [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
 - [ ] optionをログに吐く。
