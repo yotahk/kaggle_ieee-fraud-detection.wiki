@@ -1,9 +1,18 @@
 メモ程度の開発日記。
 
-# 2/1
+# TODO
 - [ ] 不要なprint文をgrep, 削除
-- [ ] #30をクローズ
 - [ ] smallデータは末尾に.smallを付ける
+- [ ] islatestをutil化する。
+- [ ] optionをログに吐く。
+- [ ] configをjsonにする。
+- [ ] configにrepository:dictを作って、できるだけそこでパスを指定する。
+- [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
+- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
+- [ ] 1st place solutionを再現
+
+# 2/1
+- [x] #30をクローズ
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
@@ -20,15 +29,9 @@ feature_importanceの保存、dataframe, np.arrayの使い方、pdbの使い方�
 #昨日タスクの洗い出しは完了しているので、実装を行っていく。
 無事完了。modelにはtrainのみと、train_and_validateの2種類を実装。
 flowlightを参考にした。とにかくシンプルに、冪等性を重視。インスタンスに固定変数は持たせても良いが、できる限り可変変数を持たせない。
-- [ ] islatestをutil化する。
-- [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
 split_X_yがやっていることを解明する。pandasのindexの使い方がわからない。
 save, loadは基本的にrunでやる。〇〇handlerみたいなクラスは作らず、mainからやったほうがよい。
 feature_importanceの出力に苦戦。。。dataframeのindexが意味わからない。
-- [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
-- [ ] optionをログに吐く。
-- [ ] configをjsonにする。
-- [ ] configにrepository:dictを作って、できるだけパスを指定する。
 
 # 1/12
 ### Trainerクラスは必要か？
@@ -96,8 +99,6 @@ run9999.py
 ```
 その他エンハンス課題
 - [x] fitではなく、trainを使う。
-- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
-- [ ] 1st place solutionを再現
 - [x] 0006が動かない。Modelsを廃止しているので、0007の実装に合わせる。
 
 今回#28のbranchでは、タスクを細かく分けて1タスク実装するたびに0007smallのrunを確認・commitをすることができ、見通しよく開発できた。やはり**始めにタスクを洗い出す**ことが重要。迷う時間が一番もったいない、方針を決めて一気に実装していこう。
