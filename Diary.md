@@ -15,17 +15,20 @@
 下記3点を#31に起票。
 データの命名ルールを決める。基本はrunスクリプト側で動的にパスを指定することになる。
 util側では指定しないこと。(テストしづらいので)
-
-featureのパスはfeatureスクリプト側で決めるので、動的になる。
-
+output名は動的になることを認める。ただし、下記のルールに従う。
+input名は静的であること。
 ```
-data/model/model_0000.json, model_0000.small.json # 静的
-data/feature/name_train/test.pkl, name_train/test.small.pkl # 静的
-data/raw/*.csv # 静的
-data/submission/submission_0000.csv # 静的
-log/main_0000.log # 静的
-log/train_0000.tsv # 静的
+data/feature/name_test(.small).pkl
+data/feature/name_train(.small).pkl
+data/raw/*.csv
+data/model/model_0000(.small).json
+data/submission/submission_0000.csv
+log/main_0000(.small).log
+log/train_0000(.small).tsv
 ```
+つまり、trainの結果のディレクトリ、ファイル名はconfigに指定せず上記のルールに従うこととする。
+{ファイル種類}_{VERSION}(.small).{拡張子}
+VERSION, .smallは実行時に決める。
 
 - [ ] smallデータは末尾に.smallを付ける
 - [ ] 不要なprint, TODO文をgrep, 削除
