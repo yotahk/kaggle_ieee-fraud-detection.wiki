@@ -2,12 +2,15 @@
 
 # TODO
 - [ ] 不要なprint文をgrep, 削除
+- [ ] 依存モジュール更新後の動作保証がほしい。pytestを書く。
+- [ ] 今正常に動くスクリプトの洗い出し
 - [ ] smallデータは末尾に.smallを付ける
 - [ ] islatestをutil化する。
 - [ ] optionをログに吐く。
 - [ ] configをjsonにする。
 - [ ] configにrepository:dictを作って、できるだけそこでパスを指定する。
 - [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
+- [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
 - [ ] 1st place solutionを再現
 
