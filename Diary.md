@@ -4,7 +4,6 @@
 - [ ] ROOTDIR, VERSIONを非global変数にする。
 - [ ] configをjsonにする。
 - [ ] 依存モジュール更新後の動作保証がほしい。pytestを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとする？
-- [ ] configにrepository:dictを作って、できるだけそこでパスを指定する。
 - [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
 - [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
@@ -12,7 +11,7 @@
 
 # 2/1
 - [x] #30をクローズ
-下記3点を#31に起票。
+
 データの命名ルールを決める。基本はrunスクリプト側で動的にパスを指定することになる。
 util側では指定しないこと。(テストしづらいので)
 output名は動的になることを認める。ただし、下記のルールに従う。
@@ -26,14 +25,16 @@ data/submission/submission_0000.csv
 log/main_0000(.small).log
 log/train_0000(.small).tsv
 ```
-つまり、trainの結果のディレクトリ、ファイル名はconfigに指定せず上記のルールに従うこととする。
+つまり、run結果のディレクトリ、ファイル名はconfigに指定せず上記のルールに従うこととする。
 {ファイル種類}_{VERSION}(.small).{拡張子}
-VERSION, .smallは実行時に決める。
+VERSION, .smallは実行時にrunにて設定する。
 
-- [ ] smallデータは末尾に.smallを付ける
+上記を実現するため、#31を起票。
 - [ ] 不要なprint, TODO文をgrep, 削除
 - [ ] islatestをutil化する。
 - [ ] optionをログに吐く
+- [ ] smallデータは末尾に.smallを付ける
+- [ ] debug用のnotebookに、上記ルールに沿ったデータ読み込み用のメソッドを書いておく
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
