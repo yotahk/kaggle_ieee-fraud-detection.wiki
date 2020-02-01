@@ -13,10 +13,24 @@
 # 2/1
 - [x] #30をクローズ
 下記3点を#31に起票。
-- [ ] 不要なprint文をgrep, 削除
-- [ ] islatestをutil化する。
-- [ ] optionをログに吐く。
+データの命名ルールを決める。基本はrunスクリプト側で動的にパスを指定することになる。
+util側では指定しないこと。(テストしづらいので)
+
+featureのパスはfeatureスクリプト側で決めるので、動的になる。
+
+```
+data/model/model_0000.json, model_0000.small.json # 静的
+data/feature/name_train/test.pkl, name_train/test.small.pkl # 静的
+data/raw/*.csv # 静的
+data/submission/submission_0000.csv # 静的
+log/main_0000.log # 静的
+log/train_0000.tsv # 静的
+```
+
 - [ ] smallデータは末尾に.smallを付ける
+- [ ] 不要なprint, TODO文をgrep, 削除
+- [ ] islatestをutil化する。
+- [ ] optionをログに吐く
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
