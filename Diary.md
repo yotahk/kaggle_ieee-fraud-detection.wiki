@@ -29,12 +29,12 @@ log/train_0000(.small).tsv
 {ファイル種類}_{VERSION}(.small).{拡張子}
 VERSION, .smallは実行時にrunにて設定する。
 
-上記を実現するため、#31を起票。
-- [ ] 不要なprint, TODO文をgrep, 削除
-- [ ] islatestをutil化する。
-- [ ] optionをログに吐く
-- [ ] smallデータは末尾に.smallを付ける
-- [ ] debug用のnotebookに、上記ルールに沿ったデータ読み込み用のメソッドを書いておく
+上記を実現するため、#32を起票。
+- [x] 不要なprint, TODO文をgrep, 削除
+- [x] islatestをutil化する。
+- [x] optionをログに吐く
+- [x] smallデータは末尾に.smallを付ける
+- [x] debug用のnotebookに、上記ルールに沿ったデータ読み込み用のメソッドを書いておく
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
