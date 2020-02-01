@@ -35,6 +35,7 @@ VERSION, .smallは実行時にrunにて設定する。
 - [x] optionをログに吐く
 - [x] smallデータは末尾に.smallを付ける
 - [x] debug用のnotebookに、上記ルールに沿ったデータ読み込み用のメソッドを書いておく
+- [x] #32をクローズ
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
