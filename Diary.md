@@ -1,13 +1,9 @@
 メモ程度の開発日記。
 
 # TODO
-- [ ] 不要なprint文をgrep, 削除
-- [ ] 依存モジュール更新後の動作保証がほしい。pytestを書く。
-- [ ] 今正常に動くスクリプトの洗い出し
-- [ ] smallデータは末尾に.smallを付ける
-- [ ] islatestをutil化する。
-- [ ] optionをログに吐く。
+- [ ] ROOTDIR, VERSIONを非global変数にする。
 - [ ] configをjsonにする。
+- [ ] 依存モジュール更新後の動作保証がほしい。pytestを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとする？
 - [ ] configにrepository:dictを作って、できるだけそこでパスを指定する。
 - [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
 - [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
@@ -16,6 +12,11 @@
 
 # 2/1
 - [x] #30をクローズ
+下記3点を#31に起票。
+- [ ] 不要なprint文をgrep, 削除
+- [ ] islatestをutil化する。
+- [ ] optionをログに吐く。
+- [ ] smallデータは末尾に.smallを付ける
 
 # 1/14
 numpy.ndarray, pandas.Dataframeの練習を行う。
