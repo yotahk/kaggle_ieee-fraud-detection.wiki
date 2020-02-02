@@ -1,13 +1,16 @@
 メモ程度の開発日記。
 
 # TODO
-- [ ] ROOTDIR, VERSIONを非global変数にする。
+- [ ] 1st place solutionを再現してbaselineとする
+- [ ] mean CV scoreを出す。というより、学習をCVで、predictをアンサンブルでやる、スタンダードなやり方を導入する。
 - [ ] configをjsonにする。
+- [ ] ROOTDIR, VERSIONを非global設定変数にする。
 - [ ] 依存モジュール更新後の動作保証がほしい。pytestを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとする？
-- [ ] ディレクトリの指定はどっかにまとめる。保存場所は実行時に渡すことで、上の階層にてディレクトリを指定。よりoutputがわかりやすくなるようにしたほうがよい。
-- [ ] modelのsave, loadはjsonでできるみたい。できるだけネイティブメソッドに合わせる。
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
-- [ ] 1st place solutionを再現
+- [ ] NNモデルの導入
+
+# 2/2
+- [ ] train.logのcallbackがうまく動いていないので修正
 
 # 2/1
 - [x] #30をクローズ
