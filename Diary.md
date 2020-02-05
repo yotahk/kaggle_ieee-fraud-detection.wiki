@@ -11,6 +11,7 @@
 
 # 2/3
 - [ ] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
+- [x] transformerのUSE_SMALL条件が悪く、2回runすると1/frac/frac倍のデータになっていたのでbug fix. 
 
 # 2/1
 - [x] #30をクローズ
