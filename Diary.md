@@ -13,6 +13,7 @@
 - [ ] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
 parameterがうまく渡せていない。params:dictだとだめで、デフォルト値が出ているだけ。
 引数を1つ1つ指定すればうまくいくが。。。
+- [ ] ftpignoreを作成してみる
 
 # 2/3
 - [x] transformerのUSE_SMALL条件が悪く、2回runすると1/frac/frac倍のデータになっていたのでbug fix. 
