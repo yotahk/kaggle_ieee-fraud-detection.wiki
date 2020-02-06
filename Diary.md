@@ -15,7 +15,7 @@ parameterがうまく渡せていない。params:dictだとだめで、デフォ
 引数を1つ1つ指定すればうまくいくが。。。
 →原因特定。xgboostはparamsにnum_boost_roundなどを入れていると受け取ってくれず、デフォルト引数が渡されてしまっていたためiteration10で止まっていた。API referenceに従い、引数をparamsではなく1つ1つ指定してtrainに渡せばok。
 →xgboostは修正完了。trainと、modelのパラメータを分ける必要あり。issueを立てて、lightgbmも合わせる。
-- [ ] ftpignoreを作成してみる
+xgboostのparamsはbooster paramsのことらしい。ややこしい！
 
 # 2/3
 - [x] transformerのUSE_SMALL条件が悪く、2回runすると1/frac/frac倍のデータになっていたのでbug fix. 
