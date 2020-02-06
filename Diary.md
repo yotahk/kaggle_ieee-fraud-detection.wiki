@@ -9,13 +9,16 @@
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
 - [ ] NNモデルの導入
 
-# 2/5
+# 2/7
+- importanceを出力する。
+- trainのみの記録を出す。
+
+# 2/6
 - [x] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
 parameterがうまく渡せていない。params:dictだとだめで、デフォルト値が出ているだけ。
 引数を1つ1つ指定すればうまくいくが。。。
 →原因特定。xgboostはparamsにnum_boost_roundなどを入れていると受け取ってくれず、デフォルト引数が渡されてしまっていたためiteration10で止まっていた。API referenceに従い、引数をparamsではなく1つ1つ指定してtrainに渡せばok。
-- trainの記録が出ない。
-→fullデータだとeval記録がないので無理。
+- trainのみの記録が出ない。
 - importanceが取れていない。
 
 →xgboostは修正完了。trainと、modelのパラメータを分ける必要あり。issueを立てて、lightgbmも合わせる。
