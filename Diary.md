@@ -15,6 +15,7 @@ parameterがうまく渡せていない。params:dictだとだめで、デフォ
 引数を1つ1つ指定すればうまくいくが。。。
 →原因特定。xgboostはparamsにnum_boost_roundなどを入れていると受け取ってくれず、デフォルト引数が渡されてしまっていたためiteration10で止まっていた。API referenceに従い、引数をparamsではなく1つ1つ指定してtrainに渡せばok。
 - trainの記録が出ない。
+→fullデータだとeval記録がないので無理。
 - importanceが取れていない。
 
 →xgboostは修正完了。trainと、modelのパラメータを分ける必要あり。issueを立てて、lightgbmも合わせる。
