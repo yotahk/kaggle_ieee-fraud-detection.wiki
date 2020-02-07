@@ -1,6 +1,7 @@
 メモ程度の開発日記。
 
 # TODO
+- [ ] configをコマンドライン引数で読み込む。
 - [ ] 1st place solutionを再現してbaselineとする
 - [ ] mean CV scoreを出す。というより、学習をCVで、predictをアンサンブルでやる、スタンダードなやり方を導入する。
 - [ ] configをjsonにする。
