@@ -12,6 +12,7 @@
 # 2/7
 - importanceを出力する。
 - trainのみの記録を出す。
+→出ない、でも問題ない。evaluationを渡していないので、env.evaluation_result_listなし。
 
 # 2/6
 - [x] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
