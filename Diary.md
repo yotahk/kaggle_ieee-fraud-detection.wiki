@@ -14,6 +14,8 @@
 - importanceを出力する。
 - trainのみの記録を出す。
 →出るようになった。0010を実行中。
+- ROOTDIRをdeprecate
+- VERSIONをconfig, argsで比較して不一致なら異常終了するようにする。
 
 # 2/6
 - [x] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
