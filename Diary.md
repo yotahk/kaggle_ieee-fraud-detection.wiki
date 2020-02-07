@@ -16,6 +16,8 @@
 →出るようになった。0010を実行中。
 - ROOTDIRをdeprecate
 - VERSIONをconfig名のみに持たせる。main, config内から削除。
+- RANDOM_SEEDもutilに持たせる。
+- slack通知ログを減らす。
 
 # 2/6
 - [x] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
