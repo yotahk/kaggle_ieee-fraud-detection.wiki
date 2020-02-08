@@ -13,6 +13,7 @@
 - [ ] VERSIONをconfig名のみに持たせる。main, config内から削除。
 - [ ] RANDOM_SEEDもutilに持たせる。
 - [ ] slack通知ログを減らす。
+- [ ] Xgboostでtrainのみのときに、feature_importanceがNaNになる。
 
 # 2/7
 - [x] importanceを出力する。
@@ -24,11 +25,10 @@
 parameterがうまく渡せていない。params:dictだとだめで、デフォルト値が出ているだけ。
 引数を1つ1つ指定すればうまくいくが。。。
 →原因特定。xgboostはparamsにnum_boost_roundなどを入れていると受け取ってくれず、デフォルト引数が渡されてしまっていたためiteration10で止まっていた。API referenceに従い、引数をparamsではなく1つ1つ指定してtrainに渡せばok。
-- trainのみの記録が出ない。
 - importanceが取れていない。
 
 →xgboostは修正完了。trainと、modelのパラメータを分ける必要あり。issueを立てて、lightgbmも合わせる。
-xgboostのparamsはbooster paramsのことらしい。ややこしい！
+xgboostのparamsはbooster paramsのことらしい。early_stoppingなどをparamsに入れると認識されない。他のややこしい！
 
 # 2/3
 - [x] transformerのUSE_SMALL条件が悪く、2回runすると1/frac/frac倍のデータになっていたのでbug fix. 
