@@ -1,19 +1,22 @@
 メモ程度の開発日記。
 
 # TODO
-- [ ] configをコマンドライン引数で読み込む。
 - [ ] 1st place solutionを再現してbaselineとする
-- [ ] mean CV scoreを出す。というより、学習をCVで、predictをアンサンブルでやる、スタンダードなやり方を導入する。
 - [ ] configをjsonにする。
-- [ ] ROOTDIR, VERSIONを非global設定変数にする。
 - [ ] 依存モジュール更新後の動作保証がほしい。テストを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとするか？
-- [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
 - [ ] NNモデルの導入
-- [ ] ROOTDIRをdeprecate
-- [ ] VERSIONをconfig名のみに持たせる。main, config内から削除。
+- [ ] xgboostでtrainのみのときに、feature_importanceがNaNになる。
+
+# 2/8
+## xgboostでtrainのみのときに、feature_importanceがNaNになる。
+fixしようがないので、諦める。importance_typeを変えても同じ。
+issue #34は諦めてクローズ。
+
+issu #35を作る。
 - [ ] RANDOM_SEEDもutilに持たせる。
+- [ ] ROOTDIRをなくす。
+- [ ] VERSIONをコマンドラインから読み込み、configを指定する。
 - [ ] slack通知ログを減らす。
-- [ ] Xgboostでtrainのみのときに、feature_importanceがNaNになる。
 
 # 2/7
 - [x] importanceを出力する。
@@ -28,7 +31,7 @@ parameterがうまく渡せていない。params:dictだとだめで、デフォ
 - importanceが取れていない。
 
 →xgboostは修正完了。trainと、modelのパラメータを分ける必要あり。issueを立てて、lightgbmも合わせる。
-xgboostのparamsはbooster paramsのことらしい。early_stoppingなどをparamsに入れると認識されない。他のややこしい！
+xgboostのparamsはbooster paramsのことらしい。early_stoppingなどをparamsに入れると認識されない！！！
 
 # 2/3
 - [x] transformerのUSE_SMALL条件が悪く、2回runすると1/frac/frac倍のデータになっていたのでbug fix. 
