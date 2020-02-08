@@ -2,7 +2,6 @@
 
 # TODO
 - [ ] 1st place solutionを再現してbaselineとする
-- [ ] configをjsonにする。
 - [ ] 依存モジュール更新後の動作保証がほしい。テストを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとするか？
 - [ ] NNモデルの導入
 - [ ] xgboostでtrainのみのときに、feature_importanceがNaNになる。
@@ -17,6 +16,7 @@ issu #35を作る。
 - [ ] ROOTDIRをなくす。
 - [ ] VERSIONをコマンドラインから読み込み、configを指定する。
 - [ ] slack通知ログを減らす。
+- [ ] configをjsonにする。
 
 # 2/7
 - [x] importanceを出力する。
