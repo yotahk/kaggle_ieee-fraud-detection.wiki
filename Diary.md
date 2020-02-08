@@ -9,15 +9,15 @@
 - [ ] 依存モジュール更新後の動作保証がほしい。テストを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとするか？
 - [ ] foldの途中で中断した場合はcontinueできるようにする。modelの途中経過save、各種metrics保存、オプション読み込み、上書き/継続判定
 - [ ] NNモデルの導入
+- [ ] ROOTDIRをdeprecate
+- [ ] VERSIONをconfig名のみに持たせる。main, config内から削除。
+- [ ] RANDOM_SEEDもutilに持たせる。
+- [ ] slack通知ログを減らす。
 
 # 2/7
-- importanceを出力する。
-- trainのみの記録を出す。
+- [x] importanceを出力する。
+- [x] trainのみの記録を出す。
 →出るようになった。0010を実行中。
-- ROOTDIRをdeprecate
-- VERSIONをconfig名のみに持たせる。main, config内から削除。
-- RANDOM_SEEDもutilに持たせる。
-- slack通知ログを減らす。
 
 # 2/6
 - [x] train.logのiterationが1つしか出ていないがなぜか・・・？原因を探る。
