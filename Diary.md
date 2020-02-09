@@ -11,12 +11,12 @@
 fixしようがないので、諦める。importance_typeを変えても同じ。
 issue #34は諦めてクローズ。
 
-issu #35を作る。
-- [ ] RANDOM_SEEDもutilに持たせる。
-- [ ] ROOTDIRをなくす。
-- [ ] VERSIONをコマンドラインから読み込み、configを指定する。
-- [ ] slack通知ログを減らす。
-- [ ] configをjsonにする。
+issue #35を作る。
+- [x] ROOTDIRをなくす。
+- [x] VERSIONをコマンドラインから読み込み、configを指定する。
+- [x] RANDOM_SEEDもutilに持たせる。
+- [x] slack通知ログを減らす。
+- [x] configをjsonにする。
 
 # 2/7
 - [x] importanceを出力する。
