@@ -6,6 +6,22 @@
 - [ ] NNモデルの導入
 - [ ] xgboostでtrainのみのときに、feature_importanceがNaNになる。
 
+# 2/10
+slackへの通知をへらすため、メッセージ毎に通知要否を指定するか、levelの使い分けルールを明確にする必要がある。
+levelの使い分けを明確に決めることにする。
+
+通知したいやつ->INFO以上, それ以外->DEBUG
+
+## 通知イメージ
+start program
+option opts
+preprocess features
+train
+  training start model fold
+  training end score
+predict start end
+end experiment
+
 # 2/8
 ## xgboostでtrainのみのときに、feature_importanceがNaNになる。
 fixしようがないので、諦める。importance_typeを変えても同じ。
