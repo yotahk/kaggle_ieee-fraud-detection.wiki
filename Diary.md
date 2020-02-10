@@ -13,6 +13,7 @@ levelの使い分けを明確に決めることにする。
 通知したいやつ->INFO以上, それ以外->DEBUG
 
 ## 通知イメージ
+```
 start program
 option opts
 preprocess features
@@ -21,6 +22,7 @@ train
   training end score
 predict start end
 end experiment
+```
 
 # 2/8
 ## xgboostでtrainのみのときに、feature_importanceがNaNになる。
