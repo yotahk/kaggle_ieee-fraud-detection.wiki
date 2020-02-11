@@ -17,6 +17,20 @@ issue #37をopen.
   - fold毎にboosterがリセットされている？あるべき姿を考える。
   - featureが再現できているか確認
 
+閑話休題。Dashで使うdocsetの生成をやってみた。lightgbm, xgboost, catboost, tensorflowを作成。
+→lightgbmのdocsビルドが通らない。。。
+紹介ブログ
+https://cocopon.me/blog/2015/01/creating-dash-docset/
+
+公式
+https://kapeli.com/docsets#dashDocset
+
+sqliteの索引作成(python参考)
+https://github.com/drbraden/pgdash
+
+↑を一挙にできる？
+https://medium.com/@pbojinov/creating-your-own-dash-docsets-255ac63fb83c
+
 # 2/10
 slackへの通知をへらすため、メッセージ毎に通知要否を指定するか、levelの使い分けルールを明確にする必要がある。
 levelの使い分けを明確に決めることにする。
