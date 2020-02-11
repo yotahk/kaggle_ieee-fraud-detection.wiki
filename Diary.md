@@ -1,11 +1,18 @@
 メモ程度の開発日記。
 
 # TODO
-- NNモデルの導入
+- CatBoostの導入
+- NNの導入
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
 # 2/11
+issue #36をclose. ついにconfigをjsonに寄せることに成功した。
+JSONの表現力の制約から、Pathは極力使わずstringとする。
+結果をサマリするjsonを作成。スコアなどをdictで出していく。
+feature_importanceなどのresultもresult_0000.jsonに記載すべきか？要検討。
+
+issue #37をopen. 
 - 1st place solutionを再現する
   - fold毎にboosterがリセットされている？あるべき姿を考える。
   - featureが再現できているか確認
