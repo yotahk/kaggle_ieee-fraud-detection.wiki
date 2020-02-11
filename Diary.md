@@ -1,13 +1,14 @@
 メモ程度の開発日記。
 
 # TODO
-- [ ] 1st place solutionを再現してbaselineとする
-- [ ] 依存モジュール更新後の動作保証がほしい。テストを書く。何をテストする？E2Eがよいのか。単体テストがよいのか。smallで動けばokとするか？
-- [ ] NNモデルの導入
-- [ ] xgboostでtrainのみのときに、feature_importanceがNaNになる。
+- NNモデルの導入
+- テストコード、CI導入
+- xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
 # 2/11
-fold毎にboosterがリセットされている？
+- 1st place solutionを再現する
+  - fold毎にboosterがリセットされている？あるべき姿を考える。
+  - featureが再現できているか確認
 
 # 2/10
 slackへの通知をへらすため、メッセージ毎に通知要否を指定するか、levelの使い分けルールを明確にする必要がある。
