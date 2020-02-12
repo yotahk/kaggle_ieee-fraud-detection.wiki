@@ -7,7 +7,11 @@
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
 # 2/12
-Kernelsを読み込み。Referencesページにまとめる。
+Kernelsを読み込み。Referencesページにまとめた。
+XGB Fraud with Magic - [0.9600]
+結局、これが一番スコアが高いので使えそう。
+
+まずは上記のfeatureを完全に再現して、XGB (0.960205 / 0.932369)を目指す。
 
 # 2/11
 issue #36をclose. ついにconfigをjsonに寄せることに成功した。
