@@ -6,6 +6,9 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/12
+Kernelsを読み込み。Referencesページにまとめる。
+
 # 2/11
 issue #36をclose. ついにconfigをjsonに寄せることに成功した。
 JSONの表現力の制約から、Pathは極力使わずstringとする。
