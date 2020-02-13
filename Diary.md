@@ -6,6 +6,10 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/13
+columnsのaggで数値エラー？
+pdbでデバッグしてみる。
+
 # 2/12
 Kernelsを読み込み。Referencesページにまとめた。
 XGB Fraud with Magic - [0.9600]
