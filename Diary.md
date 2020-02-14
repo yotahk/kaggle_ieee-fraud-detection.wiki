@@ -6,6 +6,16 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/14
+train, testにindexをsetしたときに学習に使われているのか？気になる。
+TransactionDT, IDは学習に必要なのか？Discussionを調べる必要あり。
+
+cdeotteのデータは最初にindex='TransactionID'を指定しているので、後で'TransactionID'をcolumnとして使いたければtrain.reset_indexしてからcolumnを取得しないとKeyErrorになる。
+
+Kernelをバッチで再現するのには限界がある。
+本質的でない、微妙な環境差異起因のデバッグに時間を奪われてしまうため、FEはnotebookで行い、trainをバッチで回す。
+0014は1/4holdoutで実行。scoreがよくなければ、次は12month holdoutを試す。
+
 # 2/13
 columnsのaggで数値エラー？
 pdbでデバッグしてみる。
