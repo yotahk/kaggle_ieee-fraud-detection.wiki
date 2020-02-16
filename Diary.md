@@ -6,6 +6,11 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/16
+submission.csvに問題あり。
+- TransactionIDがintではなくfloatになってしまっている。
+- isFraudが1を超えている。
+
 # 2/14
 train, testにindexをsetしたときに学習に使われているのか？気になる。
 TransactionDT, IDは学習に必要なのか？Discussionを調べる必要あり。
