@@ -8,7 +8,7 @@
 
 # 2/16
 submission.csvに問題あり。
-- TransactionIDがintではなくfloatになってしまっている。
+- TransactionIDがintではなくfloatになってしまっている。→csvload時にdtypesの指定がfloat32になっていたため。
 - isFraudが1を超えている。
 
 # 2/14
