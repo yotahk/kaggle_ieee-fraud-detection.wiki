@@ -6,9 +6,12 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/20
+
+
 # 2/16
 submission.csvに問題あり。
-- TransactionIDがintではなくfloatになってしまっている。→csvload時にdtypesの指定がfloat32になっていたため。
+- TransactionIDがintではなくfloatになってしまっている。→csvload時にdtypesの指定がfloat32になっていたため。修正済。
 - isFraudが1を超えている。
 
 # 2/14
