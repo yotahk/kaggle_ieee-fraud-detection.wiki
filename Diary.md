@@ -6,8 +6,8 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
-# 2/20
-
+# 2/28
+Qiitaで質問をくれた人に回答。
 
 # 2/16
 submission.csvに問題あり。
