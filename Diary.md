@@ -6,6 +6,9 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 2/29
+indexの意味がやっとわかるようになった。
+
 # 2/28
 Qiitaで質問をくれた人に回答。
 isFraudが1を超える問題。。。何かがおかしい。
