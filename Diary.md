@@ -12,6 +12,8 @@ notebookをそのままローカルで実行しても、スコアが再現でき
 notebookで作ったfeatureを使ってxgboost, lightgbm, catboostを回して、アンサンブルで
 Private score > 0.945884出せるのでは？
 
+Torqueをインストールしたい。
+
 # 2/29
 indexの意味がやっとわかるようになった。
 
