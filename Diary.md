@@ -4,7 +4,7 @@
 - CatBoostの導入
 - NNの導入
 - テストコード、CI導入
-- xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
+- xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
 
 # 3/4
 notebookをそのままローカルで実行しても、スコアが再現できない。
