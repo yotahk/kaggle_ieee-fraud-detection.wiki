@@ -9,7 +9,8 @@
 # 3/4
 notebookをそのままローカルで実行しても、スコアが再現できない。
 とはいえxgboostでPrivate 0.931408, Public 0.959876出ているのでよしとする。
-notebookで作ったfeatureを使ってxgboost, lightgbm, catboostを回してみることにする。
+notebookで作ったfeatureを使ってxgboost, lightgbm, catboostを回して、アンサンブルで
+Private score > 0.945884出せるのでは？
 
 # 2/29
 indexの意味がやっとわかるようになった。
