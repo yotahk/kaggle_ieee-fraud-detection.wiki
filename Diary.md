@@ -6,6 +6,11 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる原因追求
 
+# 3/4
+notebookをそのままローカルで実行しても、スコアが再現できない。
+とはいえxgboostでPrivate 0.931408, Public 0.959876出ているのでよしとする。
+notebookで作ったfeatureを使ってxgboost, lightgbm, catboostを回してみることにする。
+
 # 2/29
 indexの意味がやっとわかるようになった。
 
