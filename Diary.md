@@ -1,7 +1,6 @@
 メモ程度の開発日記。
 
 # TODO
-- CatBoostの導入
 - NNの導入
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
