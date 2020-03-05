@@ -6,6 +6,22 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
 
+# 3/5
+ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
+パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
+
+結果の可視化を簡単にするため、Notebookをもっと使っていきたい。
+notebook上でsmallデータを使って開発→
+充実したutil+notebookをバッチ投入という構成ができれば最強。
+version毎にnotebookを1つ作るイメージ。
+- notebookのショートカットキー(ctrl+y)設定
+- notebookをマルチコアで動かす
+- notebookをコマンドラインからバッチ投入。optionを渡す。
+- run_gbdt.pyをnotebookに移植。
+
+MLテンプレ集
+https://qiita.com/birdwatcher/items/8b9b9f87e7074e1663ab
+
 # 3/4
 notebookをそのままローカルで実行しても、スコアが再現できない。
 とはいえxgboostでPrivate 0.931408, Public 0.959876出ているのでよしとする。
