@@ -10,7 +10,8 @@
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
 パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
 
-結果の可視化を簡単にするため、Notebookをもっと使っていきたい。
+結果の可視化を簡単にするための施策が必要。
+Notebookをもっと使っていく？
 notebook上でsmallデータを使って開発→
 充実したutil+notebookをバッチ投入という構成ができれば最強。
 version毎にnotebookを1つ作るイメージ。
@@ -18,6 +19,11 @@ version毎にnotebookを1つ作るイメージ。
 - notebookをマルチコアで動かす
 - notebookをコマンドラインからバッチ投入。optionを渡す。
 - run_gbdt.pyをnotebookに移植。
+
+実験管理ツールを入れる？
+mlflow, neptuneなど。
+- 使い方調べる
+- 導入
 
 MLテンプレ集
 https://qiita.com/birdwatcher/items/8b9b9f87e7074e1663ab
