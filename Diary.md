@@ -32,6 +32,11 @@ MLflowのExperiment検討
 
 https://qiita.com/masa26hiro/items/574c48d523ed76e76a3b
 
+機械学習の実験は
+- Parameter Study
+- Model Study
+- Feature Study
+
 # 3/4
 notebookをそのままローカルで実行しても、スコアが再現できない。
 とはいえxgboostでPrivate 0.931408, Public 0.959876出ているのでよしとする。
