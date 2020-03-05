@@ -25,7 +25,12 @@ mlflow, neptuneなど。
 - 導入
 
 MLテンプレ集
+
 https://qiita.com/birdwatcher/items/8b9b9f87e7074e1663ab
+
+MLflowのExperiment検討
+
+https://qiita.com/masa26hiro/items/574c48d523ed76e76a3b
 
 # 3/4
 notebookをそのままローカルで実行しても、スコアが再現できない。
