@@ -15,7 +15,7 @@ notebook上でsmallデータを使って開発→
 充実したutil+notebookをバッチ投入という構成ができれば最強。
 version毎にnotebookを1つ作るイメージ。
 - notebookのショートカットキー(ctrl+y)設定
-- notebookをマルチコアで動かす
+- Catboostをマルチコアで動かす
 - notebookをコマンドラインからバッチ投入。optionを渡す。
 - run_gbdt.pyをnotebookに移植。
 
