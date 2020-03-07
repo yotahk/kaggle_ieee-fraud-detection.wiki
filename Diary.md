@@ -72,6 +72,10 @@ Jupyter Notebook
 可視化が楽。
 metricsのステップ追跡はめんどいかも？
 
+Optunaを使ってみた。
+
+http://docs.adaptivecomputing.com/torque/5-1-1/Content/topics/hpcSuiteInstall/manual/1-installing/installingTorque.htm
+
 # 3/5
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
 パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
