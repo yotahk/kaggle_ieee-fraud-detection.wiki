@@ -19,14 +19,13 @@ name.ipynb, config_0000.json
 
 Experiment
 - EDA
+- Feature Study
+　特徴量比較。
+- Model Study
+　モデルの比較。
 - Parameter Study
 　パラメータ最適化。Optuna, 手動。
 　パラメータの違う実験セットが複数できる。
-- Model Study
-　モデル比較。
-
-- Feature Study
-　特徴量比較。
 
 # 3/5
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
