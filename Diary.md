@@ -13,6 +13,11 @@ NNはTensorboard, GBTreeはMLFlowなどと分けて使うのは面倒すぎる�
 結局、実験デザインが決まらないのはフレームワークがないから。
 自由すぎて改装、ファイル名などどうやって決めたらいいのか迷ってしまっている。
 Experiment毎にスクリプトを用意して、その中のRun毎にconfigを用意する。
+
+機械学習のコード設計
+https://scrapbox.io/komofr/機械学習のコード設計
+
+```
 project/
  experiment1
   config/
@@ -36,6 +41,7 @@ project/
   run0003
   ...
  ...
+```
 
 name.ipynb, config_0000.json
 -> CLIツールでname.ipynbに0000を与える
