@@ -62,6 +62,16 @@ Experiment
 Kubeflow Pipelineもあるが。。実装がかなり大変そう。
 https://ymym3412.hatenablog.com/entry/2020/01/07/051653
 
+MLFlow
+比較が楽。
+バッチからも使えるので操作性よい。
+metricsごとにファイルができてしまう。
+
+Jupyter Notebook
+再現が楽。
+可視化が楽。
+metricsのステップ追跡はめんどいかも？
+
 # 3/5
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
 パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
