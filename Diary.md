@@ -5,6 +5,29 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
 
+# 3/7
+実験管理ツールを色々調べていた。今の所、全てのモデルに対応しているツールはない。
+また、実験管理用にファイルが生成されてしまう。
+NNはTensorboard, GBTreeはMLFlowなどと分けて使うのは面倒すぎる。
+やはりnotebookをバッチ実行できるようにする。
+
+name.ipynb, config_0000.json
+-> CLIツールでname.ipynbに0000を与える
+-> 0000_name.ipynbのフォルダ、notebook作成、実行
+-> 結果を同じフォルダに格納。notebookにサマリ出力、result.jsonも。
+-> Experiment間分析はnotebookで。
+
+Experiment
+- EDA
+- Parameter Study
+　パラメータ最適化。Optuna, 手動。
+　パラメータの違う実験セットが複数できる。
+- Model Study
+　モデル比較。
+
+- Feature Study
+　特徴量比較。
+
 # 3/5
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
 パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
