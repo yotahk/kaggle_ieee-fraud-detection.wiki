@@ -59,6 +59,9 @@ Experiment
 　パラメータ最適化。Optuna, 手動。
 　パラメータの違う実験セットが複数できる。
 
+Kubeflow Pipelineもあるが。。実装がかなり大変そう。
+https://ymym3412.hatenablog.com/entry/2020/01/07/051653
+
 # 3/5
 ひとまずCatBoostも実装完了。Public 0.923884, Private 0.949718. 
 パラメータチューンすればもっとスコアが出そうなので、Optunaの実装を行っていく。
