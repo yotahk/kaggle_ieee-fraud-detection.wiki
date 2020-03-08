@@ -4,6 +4,9 @@
 - NNの導入
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
+- Torque導入
+- 画像コンペ
+- mlflow導入
 
 # 3/8
 optunaでの最適化を開始。lightgbmのoof cv score(auc)が軽く0.95を超えておりかなり期待できそう。
