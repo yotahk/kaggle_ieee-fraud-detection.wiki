@@ -7,10 +7,14 @@
 - Torque導入
 - 画像コンペ
 - mlflow導入
+- resultの出力をきれいに
 
 # 3/8
 optunaでの最適化を開始。lightgbmのoof cv score(auc)が軽く0.95を超えておりかなり期待できそう。
 とりあえずn_trial=20回(各6-fold)で最適化を行っていく。
+
+機械学習研究者＆エンジニアが頭を抱える実験管理に役立つツールを比較した
+http://nonbiri-tereka.hatenablog.com/entry/2020/02/17/090613
 
 # 3/7
 実験管理ツールを色々調べていた。今の所、全てのモデルに対応しているツールはない。
