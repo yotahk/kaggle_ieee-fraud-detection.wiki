@@ -22,6 +22,8 @@ mlflow ui -p 8888 -h 0.0.0.0
 log_paramは実験内でrun毎に変わるものだけ記載する。
 
 optunaのdefを別出しする。
+paramsをtrain時に受け取るように。
+evals_resultを下にtrain_logを出すように。
 
 # 3/7
 実験管理ツールを色々調べていた。今の所、全てのモデルに対応しているツールはない。
