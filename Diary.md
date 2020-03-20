@@ -4,7 +4,12 @@
 - NNの導入
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
-- Torque/Slurm導入
+
+# 3/15
+Torqueはメンテされていないよう。Slurm導入を試みるが、Debianにうまく入らない。
+仕方ないのでCentOSのインスタンスを立てて導入、うまくいった。
+
+https://biomodeling.co.jp/2019/11/06/slurmmpichcudaの設定centos7/
 
 # 3/14
 GBDT 3種類をmixして、よいCVスコアを出せる混合モデルを作る。
