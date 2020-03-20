@@ -5,6 +5,11 @@
 - テストコード、CI導入
 - xgboostでtrainのみのときに、feature_importanceがNaNになる。修正してPR出す？
 
+# 3/20
+optunaのチューニングは上位者のスコア以上にならなかった。
+これ以上パラメータチューンをやっても勉強にならないので、0016のensembleスコアでよしとする。
+Private 0.930987 / Public 0.956657でFinish. 
+
 # 3/15
 Torqueはメンテされていないよう。Slurm導入を試みるが、Debianにうまく入らない。
 仕方ないのでCentOSのインスタンスを立てて導入、うまくいった。
